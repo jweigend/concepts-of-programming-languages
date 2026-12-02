@@ -10,8 +10,8 @@ http://www.weigend.de
 
 
 
-* Focus of today's lecture: Practice your GO-Skills
-- on something new what is called _parsers_ (high level perspective - i am a parser-🐣)
+* Focus of today's lecture: Practice your Go skills
+- on something new that is called _parsers_ (high level perspective - I am a parser-🐣)
 .image ./img/04-parsers/01-practice-go.gif 400 _
 
 
@@ -22,7 +22,7 @@ http://www.weigend.de
 
 
 
-* What we want to achieve: Evaluating boolean expressions with GO
+* What we want to achieve: Evaluating boolean expressions with Go
 .image ./img/04-parsers/03-parsers-overview.png _ 1000
 
 
@@ -36,7 +36,7 @@ http://www.weigend.de
     <and> ::= ‘&’
     <not> ::= ‘!’
     <var> ::= ‘[a-zA-Z0-9]*’
-- Parser rules: Defines how the _Abstract_ _Syntax_ _Tree_ or _Parse_ _Tree_ is build
+- Parser rules: Defines how the _Abstract_ _Syntax_ _Tree_ or _Parse_ _Tree_ is built
     expression ::= <term> {<or> <term>}
     term ::= <factor> {<and> <factor>}
     factor ::= <var> | <not> <factor> | (expression)
@@ -49,7 +49,7 @@ http://www.weigend.de
 
 
 * Three building blocks: Lexer
-- Performs the lexical analysis and tokenize the input into *n* _tokens_
+- Performs the lexical analysis and tokenizes the input into *n* _tokens_
     lexer.tokenize("A & B | !C") ->  ["A", "&", "B", "|", "!", "C" ]
 - _Tokens_ are based on the grammar and are consumed by the _parser_
 - Simple lexer example: (Can you spot the extension? 👀)
@@ -74,7 +74,7 @@ http://www.weigend.de
 - A _tree_ consists of hierarchically organized _nodes_ and has a _root_ node
 - Nodes below the root are _child_ nodes
 - All nodes except the root have a unique _parent_
-- A Node that has children (1..N) and is not the root is called an _interior_ node
+- A node that has children (1..N) and is not the root is called an _interior_ node
 - A node without children is a _leaf_ node
 .image ./img/04-parsers/05-tree-terms.png _ 550
 
@@ -84,15 +84,15 @@ http://www.weigend.de
 - A _tree_ consists of hierarchically organized _nodes_ and has a _root_ node
 - Nodes below the root are _child_ nodes
 - All nodes except the root have a unique _parent_
-- A Node that has children (1..N) and is not the root is called an _interior_ node
+- A node that has children (1..N) and is not the root is called an _interior_ node
 - A node without children is a _leaf_ node
 .image ./img/04-parsers/05-whaat.gif _ 550
 
 
 
 * We will implement a recursive descent parser to build the AST
-- Top-Down: identity root first, move down the subtrees, until leaves are found
-- LL-Parser: Left-to-right (input); Leftmost derivation (replace left most non-terminal (leaf))
+- Top-Down: identify root first, move down the subtrees, until leaves are found
+- LL-Parser: Left-to-right (input); Leftmost derivation (replace leftmost non-terminal (leaf))
 - Usually one method for each rule of the grammar -> structure of the parser mirrors the structure of the grammar
 - Algorithm (high level):
     1. Implement methods, one for each rule
@@ -141,8 +141,8 @@ http://www.weigend.de
 - Implement all parser rules: _expression_, _term_, _factor_
 - The rule _expression_ _::=_ _<term>_ _{<or>_ _<term>}_ as code:
     func (p *Parser) expression() {
-        p.term() //an expression always has a term
-        for p.token == "|" { //maybe the term is followed 'or' and another term
+        p.term() // an expression always has a term
+        for p.token == "|" { // maybe the term is followed by 'or' and another term
             lhs := p.rootNode
             p.term()
             rhs := p.rootNode
@@ -151,7 +151,7 @@ http://www.weigend.de
     }
 - Put everything together
     p := NewParser(NewLexer("a & b | !c"))
-    vars := map[string]bool{"a": true,"b": true,"c": false,}
+    vars := map[string]bool{"a": true, "b": true, "c": false}
     p.Eval(vars) // true
 - Celebrate 🥳🎉🎊
 
@@ -179,8 +179,8 @@ http://www.weigend.de
 
 
 
-* And now... Antlr
-- 1: Get Antlr.
+* And now... ANTLR
+- 1: Get ANTLR.
     go get github.com/antlr/antlr4/runtime/Go/antlr
 - 2: Define Grammar
     grammar bool;
@@ -193,7 +193,7 @@ http://www.weigend.de
 - 4: Use the generated code
     bool_parser.go, bool_lexer.go, ...
 
-.link https://github.com/antlr/antlr4/blob/master/doc/go-target.md (Quickstart Antlr4 for GO)
+.link https://github.com/antlr/antlr4/blob/master/doc/go-target.md (Quickstart ANTLR4 for Go)
 
 
 

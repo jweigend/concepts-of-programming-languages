@@ -60,25 +60,25 @@ Lecture 12 - *Summary*
 - Lecture - 30 min
 - Online Tutorials (Video) - 45 min
 - Student Discussions - 30 min
-- Introduction to Exercises -  15 min
+- Introduction to Exercises - 15 min
 - Exercises - 45 min (+ Homework)
 
 * Material
 Learning Campus: PDFs only
 .link https://learning-campus.fh-rosenheim.de/course/view.php?id=1412
 
-Github: PDFs, Sources, Slides (Go Present Tool)
+GitHub: PDFs, Sources, Slides (Go Present Tool)
 .link https://github.com/jweigend/concepts-of-programming-languages
 
 
 * Semester Work
-15 Minutes presentation + 5-10 pages Asciidoc document (written in English)
+15 Minutes presentation + 5-10 pages AsciiDoc document (written in English)
 
 - Compare Go *OOP* (Object Oriented Programming) with:
     Smalltalk 
     C++ 
     Eiffel 
-    Objective C
+    Objective-C
     Modula
     Lua 
 
@@ -106,13 +106,13 @@ Github: PDFs, Sources, Slides (Go Present Tool)
 * Semester Work
 
 - Compare Go *Distributed* *Programming* with:
-    JavaScript / NodeJS
+    JavaScript / Node.js
     C++
     Java / Quarkus
     Python
 
 - Compare *Go* with:
-    Typescript 
+    TypeScript 
     Ruby 
     Python 
     Kotlin 
@@ -122,7 +122,7 @@ Github: PDFs, Sources, Slides (Go Present Tool)
 
 
 * Books
-Donovan, Kernigham: The Go Programming Language 
+Donovan, Kernighan: The Go Programming Language 
 .image https://d3by36x8sj6cra.cloudfront.net/assets/images/book/large/9780/1341/9780134190440.jpg 200 200
 
 Sebesta: Concepts of Programming Languages 

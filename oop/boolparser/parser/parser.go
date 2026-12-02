@@ -1,7 +1,7 @@
 // Copyright 2018-2026 Johannes Weigend
 // Licensed under the Apache License, Version 2.0
 
-// Package parser contains an parser/interpreter for boolean expressions.
+// Package parser contains a parser/interpreter for boolean expressions.
 package parser
 
 import (
@@ -25,7 +25,7 @@ import (
 //  <var> ::= '[a-zA-Z0-9]*'
 //  ---------------------------------------------------------
 
-// Parser is a recursive decent parser for boolean expressions.
+// Parser is a recursive descent parser for boolean expressions.
 type Parser struct {
 	rootNode ast.Node
 	token    string // ll(1)

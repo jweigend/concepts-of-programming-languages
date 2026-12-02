@@ -46,11 +46,11 @@ func NewNode(id int) *Node {
 		func() time.Duration {
 			return time.Duration(1000) * time.Millisecond
 		},
-		func() { node.heatbeatTimeout() })
+		func() { node.heartbeatTimeout() })
 	return node
 }
 
-// Start starts the node and the election timer. The cluster are the remote interfaces of all other nodes.
+// Start starts the node and the election timer. The cluster contains the remote interfaces of all other nodes.
 func (n *Node) Start(cluster *Cluster) {
 	n.mutex.Lock()
 	defer n.mutex.Unlock()
@@ -60,7 +60,7 @@ func (n *Node) Start(cluster *Cluster) {
 	n.electionTimer.resetC <- true
 }
 
-// Stop stops all running timers and switch to follower state.
+// Stop stops all running timers and switches to follower state.
 func (n *Node) Stop() {
 	n.mutex.Lock()
 	defer n.mutex.Unlock()
@@ -75,7 +75,7 @@ func (n *Node) Stop() {
 // Election
 // =====================================================================================================================
 
-// ElectionTimeout happens when a node receives no heartbeat in a given time period.
+// electionTimeout happens when a node receives no heartbeat in a given time period.
 func (n *Node) electionTimeout() {
 	n.mutex.Lock()
 	defer n.mutex.Unlock()
@@ -85,35 +85,35 @@ func (n *Node) electionTimeout() {
 		return
 	}
 
-	n.log(fmt.Sprintf("Election timout."))
+	n.log("Election timeout.")
 	if n.isLeader() {
 		panic("The election timeout should not happen, when a node is LEADER.")
 	}
 	n.startElectionProcess()
 }
 
-// StartElectionProcess sends a RequestVote request to other members in the cluster.
-// if successful - we get are the new leader in a new term.
+// startElectionProcess sends a RequestVote request to other members in the cluster.
+// If successful, we are the new leader in a new term.
 func (n *Node) startElectionProcess() {
 	n.currentTerm++ // new term starts now -> see 5.2
 	n.statemachine.Next(CANDIDATE)
 	n.votedFor = nil
 	electionWon := n.executeElection()
 	if electionWon {
-		n.log(fmt.Sprintf("Election won. Now acting as leader."))
+		n.log("Election won. Now acting as leader.")
 		n.switchToLeader()
 	} else {
-		n.log(fmt.Sprintf("Election was not won. Reset election timer"))
+		n.log("Election was not won. Reset election timer.")
 		n.statemachine.Next(FOLLOWER)
 		n.electionTimer.resetC <- true // try again, split vote or cluster down
 	}
 }
 
-// ExecuteElection executes a leader election by sending RequestVote to other nodes.
-// for all other nodes in the cluster RequestVote is sent
+// executeElection executes a leader election by sending RequestVote to other nodes.
+// For all other nodes in the cluster RequestVote is sent.
 func (n *Node) executeElection() bool {
 	n.log("-> Election")
-	n.votedFor = &n.id // vote for ourself
+	n.votedFor = &n.id // vote for ourselves
 
 	var wg sync.WaitGroup
 	nodes := n.cluster.GetRemoteFollowers(n.id)
@@ -132,7 +132,7 @@ func (n *Node) executeElection() bool {
 	wg.Wait() // wait until all nodes have voted
 
 	// Count votes
-	nbrOfVotes := 1 // master votes for itself!
+	nbrOfVotes := 1 // candidate votes for itself!
 	for _, vote := range votes {
 		if vote {
 			nbrOfVotes++
@@ -144,7 +144,7 @@ func (n *Node) executeElection() bool {
 	return electionWon
 }
 
-// SwitchToLeader does the state change from CANDIDATE to LEADER.
+// switchToLeader does the state change from CANDIDATE to LEADER.
 func (n *Node) switchToLeader() {
 	n.statemachine.Next(LEADER)
 	n.heartbeatTimer.resetC <- true
@@ -155,8 +155,8 @@ func (n *Node) switchToLeader() {
 // Leader only functions
 // =====================================================================================================================
 
-// heatbeatTimeout sends the heartbeat to all other nodes in the cluster parallel.
-func (n *Node) heatbeatTimeout() {
+// heartbeatTimeout sends the heartbeat to all other nodes in the cluster.
+func (n *Node) heartbeatTimeout() {
 	n.mutex.Lock()
 	defer n.mutex.Unlock()
 
@@ -188,12 +188,12 @@ func (n *Node) heatbeatTimeout() {
 			w.Done()
 		}(&wg, i, rpcIf)
 	}
-	wg.Wait() // wait until all nodes have voted
+	wg.Wait() // wait until all nodes have responded
 
 	n.log("<- Heartbeat")
 }
 
-// SwitchToFollower switches a LEADER or CANDIDATE to the follower state
+// switchToFollower switches a LEADER or CANDIDATE to the follower state.
 func (n *Node) switchToFollower() {
 	if n.isLeader() {
 		n.heartbeatTimer.stopC <- true
@@ -208,7 +208,7 @@ func (n *Node) switchToFollower() {
 // =====================================================================================================================
 
 // AppendEntries implementation is used as heartbeat and log replication.
-func (n *Node) AppendEntries(term, leaderID, prevLogIndex, prevLogTermin int, entries []string, leaderCommit int) (currentTerm int, success bool) {
+func (n *Node) AppendEntries(term, leaderID, prevLogIndex, prevLogTerm int, entries []string, leaderCommit int) (currentTerm int, success bool) {
 	n.mutex.Lock()
 	defer n.mutex.Unlock()
 
@@ -236,7 +236,6 @@ func (n *Node) AppendEntries(term, leaderID, prevLogIndex, prevLogTermin int, en
 	} else {
 		// todo: replicate logs
 		log.Printf("[%v] AppendEntries replicate logs on Node: %v", n.statemachine.Current(), n.id)
-
 	}
 
 	return n.currentTerm, true

@@ -20,8 +20,8 @@ type Rational struct {
 
 // END1 OMIT
 
-// NewRational constructor function. Returns error if denominator is zero.
-// For convenience, a panic version is also provided: MustNewRational.
+// NewRational constructor function. Panics if denominator is zero.
+// TryNewRational is the variant that returns an error instead.
 func NewRational(numerator int, denominator int) Rational {
 	r, err := TryNewRational(numerator, denominator)
 	if err != nil {

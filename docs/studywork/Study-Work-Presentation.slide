@@ -1,7 +1,7 @@
 Semester Work
 Concepts of Programming Languages
 12 Dec 2019
-Tags: go, programming, concurrent, go routines, channels
+Tags: go, programming, concurrent, goroutines, channels
 
 Johannes Weigend
 Rosenheim Technical University
@@ -10,8 +10,8 @@ http://www.weigend.de
 
 * Semester Work
 - 15 Minutes presentation (in German)
-- 15.000 - 20.000 character Asciidoc document (in English)
-- Sourcecode + Unit Tests + Buildscript on Github (Tagged Version required)
+- 15.000 - 20.000 character AsciiDoc document (in English)
+- Source code + Unit Tests + Build script on GitHub (Tagged Version required)
 - Deadline - 01-08-2020 - EOB - Delivery per Mail to johannes.weigend@weigend.de
 - Where: Weigend AM Office Rosenheim, Brückenstr. 1, 2.OG
 
@@ -21,10 +21,10 @@ http://www.weigend.de
 - Compare Functional Programming. Go with *F#*: Victor Wolf
 - Compare Functional Programming. Go with *Haskell*: Veronika Holzmayer
 - Compare Functional Programming. Go with *JavaScript*: Markus Voit
-- Compare Functional Programming. Go with *Objective* *C*: Simon Treutlein
+- Compare Functional Programming. Go with *Objective-C*: Simon Treutlein
 
-- Compare Parallel Programming. Go with	*Python*: Lukas Kiederle
-- Compare Parallel Programming. Go with	*Scala*: Max Bundscherer
+- Compare Parallel Programming. Go with *Python*: Lukas Kiederle
+- Compare Parallel Programming. Go with *Scala*: Max Bundscherer
 		
 * Timeline - 01-16-2020 
 9:45 - 12:00 - OOP Boolparser + Distributed Raft Microservice

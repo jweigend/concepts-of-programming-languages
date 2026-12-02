@@ -5,10 +5,10 @@ package index
 
 import "fmt"
 
-// Page contains an array of words.
+// Page contains a slice of words.
 type Page []string
 
-// Book is an array of pages.
+// Book is a slice of pages.
 type Book []Page
 
 // Index contains a list of pages for each word in a book.
@@ -35,14 +35,14 @@ func (idx Index) String() string {
 	return result + "\n"
 }
 
-// MakePage constructs a page from a string array.
+// MakePage constructs a page from a string slice.
 func MakePage(words []string) Page {
 	page := new(Page)
 	*page = words
 	return *page
 }
 
-// MakeBook constructs a book from a page array.
+// MakeBook constructs a book from a page slice.
 func MakeBook(pages []Page) Book {
 	book := new(Book)
 	*book = pages

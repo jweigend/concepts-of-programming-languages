@@ -15,19 +15,19 @@ go func() {
 completedAt := <-timerChan
 
 select {
-	case v := <-ch1:
-		fmt.Println("channel 1 sends", v)
-	case v := <-ch2:
-		fmt.Println("channel 2 sends", v)
-	default: // optional
-		fmt.Println("neither channel was ready")
+case v := <-ch1:
+	fmt.Println("channel 1 sends", v)
+case v := <-ch2:
+	fmt.Println("channel 2 sends", v)
+default: // optional
+	fmt.Println("neither channel was ready")
 }
 
 func Query(conns []Conn, query string) Result {
     ch := make(chan Result, len(conns))  // buffered
     for _, conn := range conns {
         go func(c Conn) {
-            ch <- c.DoQuery(query):
+            ch <- c.DoQuery(query)
         }(conn)
     }
     return <-ch

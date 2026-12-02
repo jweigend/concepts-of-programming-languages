@@ -2,7 +2,7 @@
 package fan
 
 // FanOut reads from a channel and starts an async processing task.
-// The result values of the tasks will be returned in the result channel
+// The result values of the tasks will be returned in the result channel.
 func FanOut(input chan int, task func(int, chan int)) chan int {
 	result := make(chan int)
 	go func() {

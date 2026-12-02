@@ -74,9 +74,7 @@ func (s *SliceIterator[T]) Next() T {
 		s.currentPos++
 		return s.slice[cp]
 	}
-	var zero T
 	panic("No such element")
-	return zero
 }
 
 // Of creates a new Stream from a slice. This is the main entry point.

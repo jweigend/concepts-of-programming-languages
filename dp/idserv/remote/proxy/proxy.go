@@ -43,7 +43,7 @@ func (p *Proxy) NewUUID(clientID string) string {
 	r, err := c.NewUUID(ctx, &idserv.IdRequest{ClientId: clientID})
 	if err != nil {
 		log.Printf("could not generate id: %v", err)
-		r.Uuid = ""
+		return ""
 	}
 	return r.Uuid
 }

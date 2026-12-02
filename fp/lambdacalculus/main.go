@@ -35,7 +35,7 @@ func main() {
 		}
 	}
 
-	// Function Numbers THREE
+	// Functional Numbers THREE
 	THRICE := func(f fnf) fnf {
 		return func(x fnf) fnf {
 			return f(f(f(x)))
@@ -46,7 +46,7 @@ func main() {
 	SUCCESSOR := func(w fnf) fnf {
 		return func(y fnf) fnf {
 			return func(x fnf) fnf {
-				return y(w)(y)(x)
+				return y(w(y)(x))
 			}
 		}
 	}

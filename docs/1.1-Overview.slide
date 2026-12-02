@@ -17,7 +17,7 @@ http://www.weigend.de
 - *Imperative*: Assembler as root (Operations and Control Structures)
 - *Declarative:* Domain Specific Languages (HTML, XML, YAML, ...) => Limited in scope. Some are not Turing Complete. 
 - *Procedural* (Control Structures and Procedures): Fortran / Algol / Pascal / *C*
-- *Object* *Oriented* (Classes and Objects): Smalltalk / Objective C / C++ / Eifel / *Java* / C#
+- *Object* *Oriented* (Classes and Objects): Smalltalk / Objective-C / C++ / Eiffel / *Java* / C#
 - *Functional* (Lambdas + Closures): Haskell, Erlang, F# 
 - *Logic*: Prolog
 - *Best* *of* *Breed*: Kotlin, Scala, Rust, JS, *Go*
@@ -44,7 +44,7 @@ http://www.weigend.de
 * Some Thoughts
 - There are many solutions for a given problem
 - The "best" language is nothing without a proper ecosystem (Libraries, Examples, Community)
-- There are straight forward choices for a given platform (Mac: Swift + Objective-C, Linux: C + Python, Android: Java/Kotlin)
+- There are straightforward choices for a given platform (Mac: Swift + Objective-C, Linux: C + Python, Android: Java/Kotlin)
 - Don't expect "Magic" from programming Languages
 - Clean code and good programming is orthogonal to the language
 - Learn more than one programming language at a professional level

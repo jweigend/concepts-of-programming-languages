@@ -13,15 +13,15 @@ http://www.weigend.de
 .image ./img/04-lambda.png 200 350
 - the combination of pure functions;
 - avoiding shared state, mutable data, and side-effects;
-- the prevalence of declarative approach rather than imperative approach.
+- the prevalence of a declarative approach rather than an imperative approach.
 
 * Functional Programming – Characteristics
 
-The most prominent characteristics of functional programming are as follows
+The most prominent characteristics of functional programming are as follows:
 
 - Functional programming languages are designed on the concept of mathematical functions that use conditional expressions and recursion to perform computation.
 - Functional programming supports higher-order functions and lazy evaluation features.
-- Functional programming languages don’t support flow Controls like loop statements and conditional statements like If-Else and Switch Statements. They directly use the functions and functional calls.
+- Functional programming languages don’t support flow controls like loop statements and conditional statements like If-Else and Switch statements. They directly use the functions and function calls.
 - Like OOP, functional programming languages support popular concepts such as Abstraction, Encapsulation, Inheritance, and Polymorphism
 
 * Functional programming languages are categorized into two groups
@@ -33,9 +33,9 @@ These types of functional languages support the functional paradigms and imperat
 
 * Functional programming offers the following advantages
 
-- Bugs-Free Code
+- Bug-Free Code
 
-Functional programming does not support state, so there are no side-effect results and we can write error-free codes.
+Functional programming does not support state, so there are no side-effect results and we can write error-free code.
 
 - Efficiency
 
@@ -46,6 +46,7 @@ Functional programs consist of independent units that can *run* *concurrently*. 
 Functional programming supports *lazy* *evaluation* like Lazy Lists, Lazy Maps, etc.
 
 - Distribution 
+
 Functional programming supports distributed computing
 
 * Functions are Values
@@ -54,7 +55,7 @@ Functional programming supports distributed computing
         fmt.Printf("Entering block: i=%v\n", i)
     }
 
-    func do(f func (int), loops int) {
+    func do(f func(int), loops int) {
         for i := 0; i < loops; i++ {
             f(i)
         } 
@@ -67,7 +68,7 @@ Functional programming supports distributed computing
 .link https://play.golang.org/p/3Lg5BCPiiPA
 
 * Many Functional Languages only support Single Argument Functions 
-- Currying : Converting a function with n arguments in n functions with one argument
+- Currying: Converting a function with n arguments into n functions with one argument
 
     // ADD with 2 parameters
     ADD := func(x, y int) int {
@@ -132,7 +133,7 @@ Functions can be composed with functions as parameters
 .image https://upload.wikimedia.org/wikipedia/en/thumb/4/4d/Knights_of_the_Lambda_Calculus.svg/316px-Knights_of_the_Lambda_Calculus.svg.png 200 200
 - What is it?
 - Why is it useful?
-- Where did it came from?
+- Where did it come from?
 .link https://www.youtube.com/watch?v=eis11j_iGMs Professor Graham Hutton explains the Lambda Calculus (Cool Stuff :-)
 
 Hint: To understand this video you will watch it at least three times :-)
@@ -141,17 +142,17 @@ Hint: To understand this video you will watch it at least three times :-)
 - Pure Functions have no internal state
 - The Lambda Calculus is very different to the Turing Machine in this way
 - The lambda calculus knows only three primitives: Variables (x,y,z), building functions λx.x, applying functions "(λx.x) 5" with values
-- There are no datatypes (number, logical values) - values can be functions, No build in recursion!
+- There are no datatypes (number, logical values) - values can be functions, No built-in recursion!
 - It can encode any computation (Church-Turing thesis)
 - Lambda Calculus is present in most major programming languages
 
 * Lambda Calculus in Go
 .link https://play.golang.org/p/1bLmezdD2zt
 
-        // Lambda Calculus in Golang --> See Video Graham Hutton
+        // Lambda Calculus in Go --> See Video Graham Hutton
         // https://www.youtube.com/watch?v=eis11j_iGMs
          
-        // This is the key: A Recursive function definition for all functions!!!
+        // This is the key: A recursive function type definition for all functions!!!
         type fnf func(fnf) fnf
 
         ID := func(x fnf) fnf { return x }
@@ -221,7 +222,7 @@ Hint: To understand this video you will watch it at least three times :-)
         }
     }
  
-	// Function Numbers 3
+	// Functional Numbers 3
 	THRICE := func(f fnf) fnf {
 		return func(x fnf) fnf {
 			return f(f(f(x)))
@@ -233,7 +234,7 @@ Hint: To understand this video you will watch it at least three times :-)
 	SUCCESSOR := func(w fnf) fnf {
 		return func(y fnf) fnf {
 			return func(x fnf) fnf {
-				return y(w)(y)(x)
+				return y(w(y)(x))
 			}
 		}
 	}
@@ -262,7 +263,7 @@ Hint: To understand this video you will watch it at least three times :-)
 
 .link https://www.youtube.com/watch?v=3VQ382QG-y4 Fundamentals of Lambda Calculus & Functional Programming in JavaScript
 
-* Famous Functional Languages inspired by the Lamda Calculus
+* Famous Functional Languages inspired by the Lambda Calculus
 - Haskell
 .link https://www.youtube.com/watch?v=1jZ7j21g028
 - ML
@@ -299,12 +300,12 @@ Hint: To understand this video you will watch it at least three times :-)
 * Functions as First Class Citizens in Go
 - Go supports functions as 1st Class Citizens: Closures and Lambdas
 - Functions can be assigned to variables
-- Functions can be used as function parameters and return values (High Order Functions)
+- Functions can be used as function parameters and return values (Higher-Order Functions)
 - Functions can be created inside functions
 - The Go standard library uses functional constructs
 
 * Sample from the Go Standard Library
-- strings.map
+- strings.Map
     // Map returns a copy of the string s with all its characters modified
     // according to the mapping function. If mapping returns a negative value, the character is
     // dropped from the string with no replacement.

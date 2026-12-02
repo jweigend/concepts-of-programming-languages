@@ -10,7 +10,7 @@ http://www.weigend.de
 
 * Why Concurrent Programming?
 - Computer clock rates do not get higher anymore (since 2004!)
-- But Moores Law is still valid (Multicore!)
+- But Moore's Law is still valid (Multicore!)
 .image ./img/06-moores-law.png 450 800
 
 * The modern world is parallel
@@ -35,7 +35,7 @@ Loads of users.
 
 * Goroutines
 
-A goroutine is a function running independently  in the same address space as other goroutines
+A goroutine is a function running independently in the same address space as other goroutines
 
 .code snippets/cp /f.runs/
 
@@ -51,19 +51,19 @@ Goroutines are multiplexed onto OS threads as required.
 
 When a goroutine blocks the thread will execute other goroutines
 
-IO Calls and calls calls to the Go Standard Library trigger the scheduler
+IO Calls and calls to the Go Standard Library trigger the scheduler
 
 -> There are no thread local variables in Go
 
 * Channels
-- Go routines can use channels for safe communication
+- Goroutines can use channels for safe communication
 - Construct a channel
     c := make(chan int)     // buffer size = 0
     c := make(chan int, 10) // buffer size = 10
 - Send to channel
     c <- 1
 - Read from channel
-    x = <- c
+    x = <-c
 - size = 0 (=default): Sender blocks until a reader requests a value from the channel
 - size = n: Sender is not blocked until the buffer size is reached
 
@@ -146,8 +146,8 @@ More information about Go and concurrency
 
 * Dining Philosophers - Hints
 - Never grab one fork and wait for the other. This is a deadlock situation.
-- If you cant get the second fork, you should immediately release the first one.
-- The table itself should be a Go Routine and return the forks to a requesting philosopher, this makes synchronization easy (the table is single threaded)
+- If you can't get the second fork, you should immediately release the first one.
+- The table itself should be a goroutine and return the forks to a requesting philosopher, this makes synchronization easy (the table is single threaded)
 - The philosopher loop looks like this:
     // Main loop
     func (p *Philosopher) run() {
@@ -159,7 +159,7 @@ More information about Go and concurrency
         }
     }
 * Wrong Solutions
-There are many wrong solution on the web. 
+There are many wrong solutions on the web. 
 Most of them share the problem that the Philosopher picks up the left fork (implemented with channels or locks) and immediately the right fork. 
 The problem arises, when the second fork is in use. There is a potential deadlock, when all Philosophers wait on the second fork. 
 In theory a deadlock occurs if there is a cycle in the Resource Allocation Graph.

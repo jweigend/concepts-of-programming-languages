@@ -1,7 +1,7 @@
 // Copyright 2018-2026 Johannes Weigend
 // Licensed under the Apache License, Version 2.0
 
-// Package lexer contains an interpreter (parser/compiler) for boolean expressions with variables.
+// Package lexer contains a lexer (tokenizer) for boolean expressions with variables.
 package lexer
 
 // Lexer is a simple tokenizer for generating tokens for the boolean parser.
@@ -20,7 +20,7 @@ func NewLexer(input string) *Lexer {
 	return lexer
 }
 
-// NextToken returns the next token. A token is a non empty string. The function returns "" if there is no token available.
+// NextToken returns the next token. A token is a non-empty string. The function returns "" if there is no token available.
 func (l *Lexer) NextToken() string {
 	if l.current == len(l.tokens) {
 		return ""
@@ -47,7 +47,6 @@ func splitTokens(input string) []string {
 				token = ""
 			}
 			result = append(result, string(currentChar))
-			break
 		// var assumed
 		default:
 			token += string(currentChar) // concat var chars

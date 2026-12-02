@@ -14,17 +14,18 @@ func main() {
 	ip := flag.String("ip", "192.168.1.1", "Overrides the default IP address.")
 	port := flag.String("port", "8080", "Overrides the default listen port.")
 
-	// flag.Args() parses the arg of our program.
-	if len(flag.Args()) == 0 {
+	// flag.Parse() parses the command line arguments of our program.
+	flag.Parse()
+
+	// flag.NFlag() returns the number of command line flags that have been set.
+	if flag.NFlag() == 0 {
 		fmt.Printf("Program Usage:\n")
-		// PrintDefaults() prints a description and the default values to stdout.
+		// PrintDefaults() prints a description and the default values to stderr.
 		flag.PrintDefaults()
 	}
 
-	flag.Parse()
-
-	fmt.Println("\nDefault value for IP: " + *ip)
-	fmt.Println("\nDefault value for port: " + *port)
+	fmt.Println("\nValue for IP: " + *ip)
+	fmt.Println("\nValue for port: " + *port)
 }
 
 // END OMIT

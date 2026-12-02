@@ -21,7 +21,7 @@ func TestMapFilterReduce(t *testing.T) {
 		Reduce(concat)
 
 	if result != "A,B,C,D" {
-		t.Error(fmt.Sprintf("Result should be 'A,B,C,D' but is: %v", result))
+		t.Errorf("Result should be 'A,B,C,D' but is: %v", result)
 	}
 	// EOF OMIT
 

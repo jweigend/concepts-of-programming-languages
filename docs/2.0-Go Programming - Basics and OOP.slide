@@ -11,20 +11,20 @@ http://www.weigend.de
 
 * Golang
 - Go is an open source programming language for distributed and parallel systems
-- Go addresses the problems of C ++ backend development at Google
-- The Go core team is prominent: Robert Griesheimer (Hotspot VM), Ken Thompson (UX / B) and Rob Pike (UTF-8)
-- Go is actively developed since 2009 (current version 1.24)
+- Go addresses the problems of C++ backend development at Google
+- The Go core team is prominent: Robert Griesemer (Hotspot VM), Ken Thompson (UX / B) and Rob Pike (UTF-8)
+- Go has been actively developed since 2009 (current version 1.24)
 - Go is *THE* language behind the Cloud Native Stack
 .link https://www.cncf.io/
 .image ./img/01-cncf-projects.png 100 1024
-- All essential components are written in Go: Docker, Kubernetes, Etcd, Prometheus, Grafana -> An important reason to take a closer look at Go
+- All essential components are written in Go: Docker, Kubernetes, etcd, Prometheus, Grafana -> An important reason to take a closer look at Go
 
 * Characteristics
-- Compiled (cross compiler for OS: Mac, Windows, Linux and CPU: ARM, x86 + Amd64)
+- Compiled (cross compiler for OS: Mac, Windows, Linux and CPU: ARM, x86 + AMD64)
 - Static type system with runtime support (Reflection, Dynamic Types)
 - Static linker (Single Binary) -> Ideal for Docker containers
 - Focus on fast compile times (the entire Go codebase compiles in <10 seconds)
-- Simple (less keywords like C - 25/32)
+- Simple (fewer keywords than C - 25/32)
 - Object-oriented, Functional, Parallel, Modular (vgo) and Versioned
 
 * Hello World
@@ -61,7 +61,7 @@ http://www.weigend.de
 .code ../basics/palindrome/palindrome.go /IsPalindrome/,/END1 OMIT/
 - The type of a variable is behind the name!
 - The return type of a function is behind the parameter list
-- Conditions (if, for) are not clipped with ()
+- Conditions (if, for) are not enclosed in ()
 - if, for ... statements need curly braces {}
 - semicolons are omitted
 
@@ -74,9 +74,9 @@ http://www.weigend.de
 * Functions and Control Structures: Example Palindrome (UTF-8)
 .code ../basics/palindrome/palindrome.go /IsPalindrome2/,/END2 OMIT/
 - The rune type is an alias for int32 and can store all UTF-8 characters
-- rune (string) converts a string into a slice of runes
+- []rune(string) converts a string into a slice of runes
 - The range operator has two return values: the position and the current value
-   pos, ch: = range runes
+	pos, ch := range runes
 
 * Functions and Control Structures: Example String Reverse (UTF-8)
 .code ../basics/types/strings/strings.go /Reverse/,/End OMIT/
@@ -87,7 +87,7 @@ http://www.weigend.de
 - Slices can be resized (append()) 
 - The underlying array grows automatically (if needed)
 - Both have a length and a capacity
-  
+
     var array = [3]int{1, 2, 3}
     fmt.Println(array) // -> [1 2 3]
 
@@ -96,7 +96,7 @@ http://www.weigend.de
     slice = append(slice, 4) // len(slice) == 4, cap(slice) == 4 
     slice = append(slice, 5) // len(slice) == 5, cap(slice) == 8 
 
-    fmt.Printf("%v\n", slice) // -> [1 2 3 4, 5]
+    fmt.Printf("%v\n", slice) // -> [1 2 3 4 5]
     fmt.Printf("%v\n", array) // -> [1 2 3]
 
 * Functions and Control Structures: Example Palindrome (Reverse)
@@ -105,19 +105,19 @@ http://www.weigend.de
 - Slices, Maps are compared with cmp.Equal 
 
 * Special comparison with the cmp package
-    opt: = cmp.Comparer (func (x, y float64) bool {
-      delta: = math.Abs ​​(x - y)
-      mean: = math.Abs ​​(x + y) / 2.0
-      return delta / mean <0.00001
-    })
+    opt := cmp.Comparer(func(x, y float64) bool {
+        delta := math.Abs(x - y)
+        mean := math.Abs(x+y) / 2.0
+        return delta/mean < 0.00001
+    })
 
-    x: = [] float64 {1.0, 1.1, 1.2, math.Pi}
-    y: = [] float64 {1.0, 1.1, 1.2, 3.14159265359} // Accurate enough to Pi
-    z: = [] float64 {1.0, 1.1, 1.2, 3.1415} // Diverges too far from Pi
-    
-    fmt.Println (cmp.Equal (x, y, opt)) // -> true
-    fmt.Println (cmp.Equal (y, z, opt)) // -> false
-    fmt.Println (cmp.Equal (z, x, opt)) // -> false
+    x := []float64{1.0, 1.1, 1.2, math.Pi}
+    y := []float64{1.0, 1.1, 1.2, 3.14159265359} // Accurate enough to Pi
+    z := []float64{1.0, 1.1, 1.2, 3.1415}        // Diverges too far from Pi
+
+    fmt.Println(cmp.Equal(x, y, opt)) // -> true
+    fmt.Println(cmp.Equal(y, z, opt)) // -> false
+    fmt.Println(cmp.Equal(z, x, opt)) // -> false
 
 - Comparator (Comparer) is optional (as in Java)
 
@@ -126,8 +126,8 @@ http://www.weigend.de
 .code ../basics/swap/main.go /func swap2/,/END2 OMIT/
 .code ../basics/swap/main.go /func swap3/,/END3 OMIT/
 - The double assignment saves a variable (tmp)!
-- Pointers are transferred as well as values ​​by copy
-- There is no pointer arithmetic (p ++) as in C / C ++
+- Pointers are transferred as well as values by copy
+- There is no pointer arithmetic (p++) as in C / C++
 
 * Pointer II
 .play ../basics/swap/main.go /func main/,/END0 OMIT/
@@ -136,7 +136,7 @@ http://www.weigend.de
 .play ../basics/flags/main.go /func main/,/END OMIT/
 
 * Maps and Slices - Example Book Index
-.code ../basics/index/index.go /Page/,/Stringer/
+.code ../basics/index/index.go /Page/,/^}/
 
 * Exercise 2.1
 .link https://github.com/jweigend/concepts-of-programming-languages/blob/master/docs/exercises/Exercise2.1.md
@@ -152,19 +152,20 @@ http://www.weigend.de
 .code ../oop/rational/rational.go /Multiply/,/Multiply OMIT/
 .code ../oop/rational/rational.go /NewRational/,/END2 OMIT/
 
-* The typical OO Syntax (object.method ()) is supported in Go
+* The typical OO Syntax (object.method()) is supported in Go
 .code ../oop/rational/rational_test.go /TestRational/,/END OMIT/
 
 * "ToString" - The Stringer Interface
 .code ../oop/rational/rational.go /Stringer/,/Stringer OMIT/
-  r1: = NewRational (1, 2)
-  fmt.Println (r1) // -> (1/2)
+  r1 := NewRational(1, 2)
+  fmt.Println(r1) // -> (1/2)
 
 - Works for any type
-  type number int64
-  func (n Number) String () string {
-      return fmt.Sprintf (% x, n)
-  }
+
+  type Number int64
+  func (n Number) String() string {
+      return fmt.Sprintf("%x", int64(n))
+  }
 
 * Generic Containers with Go 1.18+ Generics
 .code ../oop/stack/stack.go /Stack/,/END OMIT/

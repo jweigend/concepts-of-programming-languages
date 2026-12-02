@@ -9,10 +9,10 @@ type Address struct {
 	Address string
 }
 
-// Sender is a interface to send mails.
+// Sender is an interface to send mails.
 type Sender interface {
 
-	// Send an email to a given address with a  message.
+	// Send an email to a given address with a message.
 	SendMail(address Address, message string)
 }
 

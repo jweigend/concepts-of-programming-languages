@@ -7,7 +7,7 @@ package kvstore
 // KVStore is the business interface to a distributed key value store.
 type KVStore interface {
 
-	// Sets a value for a given key.
+	// SetString sets a value for a given key.
 	SetString(key, value string)
 
 	// GetString returns the value for a given key.

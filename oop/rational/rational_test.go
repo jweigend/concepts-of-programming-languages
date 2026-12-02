@@ -9,7 +9,6 @@ import (
 )
 
 func TestRational(t *testing.T) {
-
 	r1 := NewRational(1, 2)
 	r2 := NewRational(2, 4)
 
@@ -21,20 +20,19 @@ func TestRational(t *testing.T) {
 	// test multiply
 	r3 := r1.Multiply(r2)
 	if r3 != NewRational(1, 4) {
-		t.Error(fmt.Sprintf("1/2 * 1/2 should be 1/4 but ist %v", r3))
+		t.Errorf("1/2 * 1/2 should be 1/4 but is %v", r3)
 	}
 
 	// test add
 	r4 := r3.Add(r3)
 	if r4 != NewRational(1, 2) {
-		t.Error(fmt.Sprintf("1/4 + 1/4 should be 1/2 but ist %v", r4))
+		t.Errorf("1/4 + 1/4 should be 1/2 but is %v", r4)
 	}
 
-	s:= fmt.Sprintf("x%vx", r4)
+	s := fmt.Sprintf("x%vx", r4)
 	if s != "x(1/2)x" {
-		t.Error(fmt.Sprintf("Expected x(1/2)x but got: %s", s))
-	} 
-
+		t.Errorf("Expected x(1/2)x but got: %s", s)
+	}
 }
 
 // END OMIT

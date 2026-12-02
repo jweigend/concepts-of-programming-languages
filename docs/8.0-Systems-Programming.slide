@@ -18,11 +18,11 @@ leading to the effective execution of application software on the computer syste
 Typical programs include the operating system and firmware, programming tools such as compilers, assemblers, I/O routines, interpreters, scheduler, loaders and linkers as well as the runtime libraries of the computer programming languages."
 
 * Systems Programming Today
-Todays OSs are built on a kernel of Assembler and C-Code (Linux, OSX/Darwin, Win32) 
+Today's OSs are built on a kernel of Assembler and C-Code (Linux, OSX/Darwin, Win32) 
 This includes the Kernel, Drivers, Graphics Subsystem, HAL ...
 The higher layers are built in languages with good support to call C or Assembler code (C, C++, Objective C)
 Tools and Low Level Applications on top are typically written in languages like Python, Perl, C++, Go
-Highlevel Applications are written in any Programming Language like Java, Ruby, JS ...
+High-level Applications are written in any Programming Language like Java, Ruby, JS ...
 .image https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Priv_rings.svg/2560px-Priv_rings.svg.png 300 400
  
 * Calling C Code from Go with cgo
@@ -37,7 +37,7 @@ Import the pseudo package C in your Go source and include the corresponding C he
     //
     import "C"
     func Random() int {
-        var r C.long = C.random() // calls "int rand(void)" from the C std library
+        var r C.long = C.random() // calls "long random(void)" from the C std library
         return int(r)
     }
 
@@ -56,7 +56,7 @@ Build flags for the cgo command can be set in the Go source file as comments:
     // #include <png.h>
     import "C"
 
-When calling functions from a library outside libc, the Go programm must be linked with that library (here: png.lib/png.so).
+When calling functions from a library outside libc, the Go program must be linked with that library (here: png.lib/png.so).
 
 This can be done by adding cgo build flags to the comment section.
 
@@ -106,7 +106,7 @@ The packages os and runtime encapsulate platform dependent APIs
 .link https://golang.org/pkg/os/
 
 * The Runtime Package
-Package runtime contains operations that interact with Go's runtime system, such as functions to control goroutines. It also includes the low-level type information used by the reflect package
+Package runtime contains operations that interact with Go's runtime system, such as functions to control goroutines. It also includes the low-level type information used by the reflect package.
 
 .link https://golang.org/pkg/runtime/
 
@@ -119,7 +119,7 @@ Package runtime contains operations that interact with Go's runtime system, such
 .link https://golang.org/pkg/syscall/
 .link https://godoc.org/golang.org/x/sys
 
-* Building a Container from the Scratch
+* Building a Container from Scratch
 
 * What is a Container?
 
@@ -129,10 +129,10 @@ Package runtime contains operations that interact with Go's runtime system, such
 - Containers are started from container images. An image packs the application together with the required libraries and tools. 
 - In many cases a full unix filesystem is packed inside the image. 
 - An image for a Go application could be empty, since Go has static linking. 
-- The required dependend code is linked into the binary.  
+- The required dependent code is linked into the binary.  
 
 * Change Root (chroot)
-A chroot on Unix operating systems is an operation that changes the apparent root directory for the current running process and its children. A program that is run in such a modified environment cannot name (and therefore normally cannot access) files outside the designated directory tree. The term "chroot" may refer to the chroot(2) system call or the chroot(8) wrapper program. The modified environment is called a chroot jail.\
+A chroot on Unix operating systems is an operation that changes the apparent root directory for the current running process and its children. A program that is run in such a modified environment cannot name (and therefore normally cannot access) files outside the designated directory tree. The term "chroot" may refer to the chroot(2) system call or the chroot(8) wrapper program. The modified environment is called a chroot jail.
 
     # chroot new_root [command]
     # mkdir -p /home/user/jail
@@ -140,7 +140,7 @@ A chroot on Unix operating systems is an operation that changes the apparent roo
       => chroot: failed to run command ‘/bin/bash’: No such file or directory
 
 Change Root can not start because there is no /bin/bash inside the new root!
-The solution is to copy bash inclusive dependent libraries inside the directory jail tree
+The solution is to copy bash including dependent libraries inside the directory jail tree
 
     $ mkdir /home/user/jail/bin
     $ cp /bin/bash /home/user/jail/bin
@@ -158,7 +158,7 @@ List dependent libraries for /bin/bash
 
 Copy libraries to jail root
 
-    mkdir /home/user/jail/lib64
+    $ mkdir /home/user/jail/lib64
     $ cp /lib64/{libtinfo.so.5,libdl.so.2,libc.so.6,ld-linux-x86-64.so.2} /home/user/jail/lib64
 
 Start /bin/bash with new root 
@@ -171,7 +171,7 @@ The bash shell can only access the jail file system!
 
 * CGroups
 
-- Control cgroups, usually referred to as cgroups, are a Linux kernel feature which allow processes to be organized into hierarchical groups whose usage of various types of resources can then be limited and monitored.  The kernel's cgroup interface is provided through a pseudo-filesystem called cgroupfs.  
+- Control groups, usually referred to as cgroups, are a Linux kernel feature which allow processes to be organized into hierarchical groups whose usage of various types of resources can then be limited and monitored.  The kernel's cgroup interface is provided through a pseudo-filesystem called cgroupfs.  
 - Grouping is implemented in the core cgroup kernel code, while resource tracking and limits are implemented in a set of per-resource-type subsystems (Memory, CPU, and so on).
 
 * CGroups Features
@@ -189,7 +189,7 @@ measures a group's resource usage, which may be used, for example, for billing p
 freezing groups of processes, their checkpointing and restarting
 
 * Linux Namespaces
-Namespaces are a feature of the Linux kernel that partitions kernel resources such that one set of processes sees one set of resources while another set of processes sees a different set of resources. The feature works by having the same name space for these resources in the various sets of processes, but those names referring to distinct resources. Examples of resource names that can exist in multiple spaces, so that the named resources are partitioned, are process IDs, hostnames, user IDs, file names, and some names associated with network access, and interprocess communication.
+Namespaces are a feature of the Linux kernel that partitions kernel resources such that one set of processes sees one set of resources while another set of processes sees a different set of resources. The feature works by having the same namespace for these resources in the various sets of processes, but those names referring to distinct resources. Examples of resource names that can exist in multiple spaces, so that the named resources are partitioned, are process IDs, hostnames, user IDs, file names, and some names associated with network access, and interprocess communication.
 
 * How to build a Container in Go
 The code shows the main functionality of the "docker run" command: 
@@ -208,7 +208,7 @@ The code shows the main functionality of the "docker run" command:
 
 * How to build a Container in Go 
 The run() function starts a new process (a clone) with a unique namespace
-The child() function function is called in the new process and configures the new namespace (setHostname ...)
+The child() function is called in the new process and configures the new namespace (setHostname ...)
 
 
     func run() {
@@ -261,7 +261,7 @@ The child() function function is called in the new process and configures the ne
         // We are in an independent clone -> Setting hostname is safe!
         must(syscall.Sethostname([]byte("container")))
         must(syscall.Chroot("/opt/alpinefs")) // container local file system (alpine linux)
-        
+
         must(os.Chdir("/"))
         must(syscall.Mount("proc", "proc", "proc", 0, "")) // support for the ps command
         must(cmd.Run())
@@ -291,4 +291,4 @@ The child() function function is called in the new process and configures the ne
 - The cgo C interface is easy to use and does not require separate tooling
 - You can implement the main functionality of a Linux container in less than 50 lines 
 - The os, runtime packages enable platform independent programming (like in Java)
-- The syscall and x/sys/. packages enable platform dependent programming (to access platform specific functionality)
+- The syscall and x/sys packages enable platform dependent programming (to access platform specific functionality)

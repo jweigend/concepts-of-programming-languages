@@ -49,9 +49,9 @@ http://www.weigend.de
 * Exercise 
 - Implement the UML diagram with Go
 - The Paint() method should print the names and values of the fields to the console
-- Allocate an array of polymorph objects and call Paint() in a loop 
+- Allocate an array of polymorphic objects and call Paint() in a loop 
 .link https://github.com/jweigend/concepts-of-programming-languages/blob/master/docs/exercises/Exercise3.md 
 
 * Questions
 - What is the difference between inheritance in Java and embedding in Go?
-- How does Go support multiple inheritance? Is is supported for interfaces and types?
+- How does Go support multiple inheritance? Is it supported for interfaces and types?

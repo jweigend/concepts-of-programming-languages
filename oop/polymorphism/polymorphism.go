@@ -4,7 +4,7 @@ import (
 	"fmt"
 )
 
-// Point is a two dimensional point in a cartesian coordinate system.
+// Point is a two-dimensional point in a Cartesian coordinate system.
 type Point struct{ x, y int }
 
 // Point implements the fmt.Stringer interface.
@@ -32,12 +32,12 @@ func main() {
 
 	fmt.Println(p)
 	fmt.Println(cp)
-	fmt.Println(cp.x) // access inherited field
+	fmt.Println(cp.x) // access embedded field
 
 	// p = cp // does not work: No type hierarchy, no polymorphism
 	p = cp.Point // works
 
-	// s is a interface and supports Polymorphism
+	// s is an interface and supports polymorphism
 	var s fmt.Stringer
 	s = p
 	fmt.Println(s.String())
