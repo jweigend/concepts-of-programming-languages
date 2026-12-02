@@ -119,8 +119,13 @@ def count_slides(driver):
 
 
 def generate_pdf_for_slide(driver, base_url, slide_file, output_dir, wait_time=3):
-    """Generate PDF for a single slide file using print mode."""
+    """Generate PDF for a single slide file using print mode.
+
+    slide_file is the path relative to the docs directory (e.g. 'talks/raft/x.slide').
+    The PDF is written next to the slide file.
+    """
     slide_url = f"{base_url}/{slide_file}?print"
+    output_dir = output_dir / Path(slide_file).parent
     output_path = output_dir / f"{Path(slide_file).stem}.pdf"
     temp_path = output_dir / f"{Path(slide_file).stem}.tmp.pdf"
     
@@ -163,6 +168,8 @@ def main():
     parser.add_argument("--wait", type=int, default=3, help="Wait time for page load (seconds)")
     parser.add_argument("--base-path", type=str, default="", help="Base path for slides (e.g., 'docs')")
     parser.add_argument("--compress", action="store_true", help="Compress PDFs with Ghostscript")
+    parser.add_argument("slides", nargs="*",
+                        help="Only generate these slides (paths relative to docs/). Default: all.")
     args = parser.parse_args()
     
     base_url = f"http://127.0.0.1:{args.port}"
@@ -170,8 +177,12 @@ def main():
         base_url = f"{base_url}/{args.base_path}"
     docs_dir = Path(__file__).parent.parent / "docs"
     
-    # Find all slide files
-    slide_files = sorted(glob.glob(str(docs_dir / "*.slide")))
+    # Find all slide files, including subdirectories (studywork/, talks/, ...)
+    slide_files = sorted(glob.glob(str(docs_dir / "**" / "*.slide"), recursive=True))
+    if args.slides:
+        wanted = {os.path.normpath(s) for s in args.slides}
+        slide_files = [f for f in slide_files
+                       if os.path.relpath(f, docs_dir) in wanted]
     
     if not slide_files:
         print(f"Error: No .slide files found in {docs_dir}")
@@ -197,7 +208,7 @@ def main():
         
         success_count = 0
         for slide_path in slide_files:
-            slide_file = os.path.basename(slide_path)
+            slide_file = Path(os.path.relpath(slide_path, docs_dir)).as_posix()
             if generate_pdf_for_slide(driver, base_url, slide_file, docs_dir, args.wait):
                 success_count += 1
             print()

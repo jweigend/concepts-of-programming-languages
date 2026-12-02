@@ -44,10 +44,10 @@ Each student will compare Go to one of these languages as Semester Work: Modula,
 
 - Practicing Go using the example of parsers for boolean expressions
 - <a href="docs/4.0-Go-Programming-Parser.pdf">Slides</a>
-- <a href="docs/exercises/Exercise4.md">Exercise 4.1 - Lexer for boolean expressions
-- <a href="docs/exercises/Exercise4.md">Exercise 4.2.1 - Abstract Syntax Tree (AST)
-- <a href="docs/exercises/Exercise4.md">Exercise 4.2.2 Recursive Descent Parser
-- <a href="docs/exercises/Exercise4.md">Exercise 4.3 Antlr
+- <a href="docs/exercises/Exercise4.md">Exercise 4.1 - Lexer for boolean expressions</a>
+- <a href="docs/exercises/Exercise4.md">Exercise 4.2.1 - Abstract Syntax Tree (AST)</a>
+- <a href="docs/exercises/Exercise4.md">Exercise 4.2.2 Recursive Descent Parser</a>
+- <a href="docs/exercises/Exercise4.md">Exercise 4.3 Antlr</a>
 
 ## Lecture 5 - Functional Programming
 - Introduction in Functional Programming, the Lambda Calculus and the implementation in Go
@@ -66,5 +66,35 @@ Each student will compare Go to one of these languages as Semester Work: Modula,
 - Introduction into Consensus Protocols
 - Raft
 - Implementing Raft with Go 
-- <a href="docs/7.0-Distributed-Programming.pdf">Slides</a>
+- <a href="docs/7.0-Distributed-Programming-Raft.pdf">Slides</a>
+- <a href="raft/README.md">Source Code: Raft</a>
+- <a href="dp/README.md">Source Code: Distributed Services (ID Service, KV Store with gRPC)</a>
+
+## Lecture 8 - Systems Programming
+- What is Systems Programming? Systems Programming today
+- Calling C code from Go with cgo
+- Platform (in)dependent programming with Go: The os, runtime and syscall packages
+- Building a Container from scratch: chroot, CGroups, Linux Namespaces
+- <a href="docs/8.0-Systems-Programming.pdf">Slides</a>
+- <a href="sp/README.md">Source Code: Systems Programming</a>
+
+## Lecture 9 - Enterprise Programming with Modules
+- What is a Module? Visibility, Distribution, Replaceability and Versioning
+- The Java Module System vs. the Go Module System
+- Semantic Versioning and the Design of the Go Module System
+- <a href="docs/9.0-Enterprise-Programming-Modules.pdf">Slides</a>
+
+## Study Work - Comparison of Go with other Languages
+- Timeline, requirements and presentation schedule
+- <a href="docs/studywork/Study-Work-Presentation.pdf">Slides</a>
+- <a href="docs/studywork/README.md">Study Work</a>
+
+## Talks
+- Implementing Raft - GoDays 2020 Berlin
+- <a href="docs/talks/raft/Implementing-Raft.pdf">Slides</a>
+
+## Slides, Build and Tools
+- All slides are written with the Go <code>present</code> tool. See <a href="docs/README.md">docs/README.md</a> for an overview.
+- <code>make slideshow</code> starts the slideshow, <code>make pdfs</code> regenerates all PDFs (requires Chrome).
+- <code>make all</code> builds, tests and installs all packages. See <a href="VERSIONS.md">VERSIONS.md</a> for versions and dependencies.
 

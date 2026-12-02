@@ -16,6 +16,13 @@
 | 8.0 | Systems Programming | [PDF](8.0-Systems-Programming.pdf) | [Slides](8.0-Systems-Programming.slide) |
 | 9.0 | Enterprise Programming - Modules | [PDF](9.0-Enterprise-Programming-Modules.pdf) | [Slides](9.0-Enterprise-Programming-Modules.slide) |
 
+## Study Work and Talks
+
+| Topic | PDF | Slides |
+|-------|-----|--------|
+| Study Work - Presentation | [PDF](studywork/Study-Work-Presentation.pdf) | [Slides](studywork/Study-Work-Presentation.slide) |
+| Implementing Raft - GoDays 2020 Berlin | [PDF](talks/raft/Implementing-Raft.pdf) | [Slides](talks/raft/Implementing-Raft.slide) |
+
 ## How to Use the Slides
 
 These slide files (.slide) are intended to be viewed with the 'present' tool.
