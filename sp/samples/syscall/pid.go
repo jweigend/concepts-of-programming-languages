@@ -11,6 +11,6 @@ import (
 )
 
 func main() {
-	pid, _, _ := unix.Syscall(39, 0, 0, 0)
+	pid, _, _ := unix.Syscall(unix.SYS_GETPID, 0, 0, 0) // SYS_GETPID is 39 on linux/amd64
 	fmt.Println("process id: ", pid)
 }

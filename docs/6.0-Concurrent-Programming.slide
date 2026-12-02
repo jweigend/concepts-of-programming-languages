@@ -10,8 +10,8 @@ http://www.weigend.de
 
 * Why Concurrent Programming?
 - Computer clock rates do not get higher anymore (since 2004!)
-- But Moore's Law is still valid (Multicore!)
-.image ./img/06-moores-law.png 450 800
+- But Moore's Law (number of transistors) still roughly holds, although it is slowing down – the additional transistors go into more cores (Multicore!)
+.image ./img/06-moores-law.png 430 764
 
 * The modern world is parallel
 
@@ -51,18 +51,21 @@ Goroutines are multiplexed onto OS threads as required.
 
 When a goroutine blocks the thread will execute other goroutines
 
-IO Calls and calls to the Go Standard Library trigger the scheduler
+Blocking operations (channels, locks, I/O, system calls) trigger the scheduler. Since Go 1.14 long-running goroutines are also preempted asynchronously
 
 -> There are no thread local variables in Go
 
 * Channels
 - Goroutines can use channels for safe communication
 - Construct a channel
+
     c := make(chan int)     // buffer size = 0
     c := make(chan int, 10) // buffer size = 10
 - Send to channel
+
     c <- 1
 - Read from channel
+
     x = <-c
 - size = 0 (=default): Sender blocks until a reader requests a value from the channel
 - size = n: Sender is not blocked until the buffer size is reached
@@ -78,10 +81,13 @@ Channels are typed values that allow goroutines to synchronize and exchange info
 
 * Channel and Errors
 - Channel can be closed. Readers will return immediately. Successive writes will cause panic.
+
     close(c)
 - If a channel was closed, the reader gets "false" as return code (second return value)
+
     x, rc := <-c
 - Reading from a channel until closed
+
             for {
                 x, ok := <-c
                 if !ok {
@@ -129,10 +135,13 @@ More information about Go and concurrency
 .code ../cp/channels/blockingqueue/blockingqueue_test.go /TestBlockingQueue/,/EOF OMIT/
 
 * Java like BlockingQueue with Locks (Low Level)
-.code ../cp/locks/blockingqueue/blockingqueue.go /BlockingQueue/,/A1/
+.code ../cp/locks/blockingqueue/blockingqueue.go /BlockingQueue is/,/A1 OMIT/
 
 * Java like BlockingQueue with Locks (Low Level)
-.code ../cp/locks/blockingqueue/blockingqueue.go /Put/,/A2/
+.code ../cp/locks/blockingqueue/blockingqueue.go /Put puts/,/^}/
+
+* Java like BlockingQueue with Locks (Low Level)
+.code ../cp/locks/blockingqueue/blockingqueue.go /Take takes/,/^}/
 
 
 * Dining Philosophers
@@ -142,13 +151,14 @@ More information about Go and concurrency
 
 * Dining Philosophers with Channels
 
-.image ./img/06-philosophers-channel.jpeg 600 800
+.image ./img/06-philosophers-channel.jpeg 576 768
 
 * Dining Philosophers - Hints
-- Never grab one fork and wait for the other. This is a deadlock situation.
-- If you can't get the second fork, you should immediately release the first one.
+- Never grab one fork and wait for the other. This can lead to a deadlock.
+- If you can't get the second fork, you should immediately release the first one (if all philosophers do this in lockstep, a livelock is possible – wait a random time before retrying).
 - The table itself should be a goroutine and return the forks to a requesting philosopher, this makes synchronization easy (the table is single threaded)
 - The philosopher loop looks like this:
+
     // Main loop
     func (p *Philosopher) run() {
         for {
@@ -163,10 +173,10 @@ There are many wrong solutions on the web.
 Most of them share the problem that the Philosopher picks up the left fork (implemented with channels or locks) and immediately the right fork. 
 The problem arises, when the second fork is in use. There is a potential deadlock, when all Philosophers wait on the second fork. 
 In theory a deadlock occurs if there is a cycle in the Resource Allocation Graph.
-.link https://play.golang.org/p/rXCotNNY24
+.link https://go.dev/play/p/rXCotNNY24
 
 * Summary
 - With Go you can solve sync problems with channels 
 - Channels use Message Passing instead of locks
 - Go has a low level lock API, but this is seldom needed
-- It is possible to port all classes from java.util.locking easily
+- It is possible to port all classes from java.util.concurrent.locks easily

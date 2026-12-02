@@ -28,28 +28,38 @@ http://www.weigend.de
 
 
 * Three building blocks: Grammar
-- Grammar: Defines _Lexer_ and _Parser_ rules (e.g. Backus-Naur)
+- Grammar: Defines _Lexer_ and _Parser_ rules (e.g. Extended Backus-Naur Form, EBNF: {...} means "zero or more")
+
     expression ::= <term> {<or> <term>}
     term ::= <factor> {<and> <factor>}
-    factor ::= <var> | <not> <factor> | (expression)
+    factor ::= <var> | <not> <factor> | <lparen> expression <rparen>
     <or> ::= ‘|’
     <and> ::= ‘&’
     <not> ::= ‘!’
-    <var> ::= ‘[a-zA-Z0-9]*’
+    <lparen> ::= ‘(’
+    <rparen> ::= ‘)’
+    <var> ::= ‘[a-zA-Z0-9]+’
+
+* Three building blocks: Grammar - Parser and Lexer Rules
 - Parser rules: Defines how the _Abstract_ _Syntax_ _Tree_ or _Parse_ _Tree_ is built
+
     expression ::= <term> {<or> <term>}
     term ::= <factor> {<and> <factor>}
-    factor ::= <var> | <not> <factor> | (expression)
+    factor ::= <var> | <not> <factor> | <lparen> expression <rparen>
 - Lexer rules: Defines how the _tokens_  are determined
+
     <or> ::= ‘|’
     <and> ::= ‘&’
     <not> ::= ‘!’
-    <var> ::= ‘[a-zA-Z0-9]*’
+    <lparen> ::= ‘(’
+    <rparen> ::= ‘)’
+    <var> ::= ‘[a-zA-Z0-9]+’
 
 
 
 * Three building blocks: Lexer
 - Performs the lexical analysis and tokenizes the input into *n* _tokens_
+
     lexer.tokenize("A & B | !C") ->  ["A", "&", "B", "|", "!", "C" ]
 - _Tokens_ are based on the grammar and are consumed by the _parser_
 - Simple lexer example: (Can you spot the extension? 👀)
@@ -95,6 +105,7 @@ http://www.weigend.de
 - LL-Parser: Left-to-right (input); Leftmost derivation (replace leftmost non-terminal (leaf))
 - Usually one method for each rule of the grammar -> structure of the parser mirrors the structure of the grammar
 - Algorithm (high level):
+
     1. Implement methods, one for each rule
     2. Start from the main top rule of the grammar (_expression_)
     3. Call rules (_term_, _factor_) as defined in the grammar until we have a _var_ token.
@@ -119,10 +130,12 @@ http://www.weigend.de
 
 * How to implement this in Go? First Step: AST
 - Define a _Node_ which can evaluate a _map[string]bool_
+
     type node interface {
         Eval(vars map[string]bool) bool
     }
 - Implement interior nodes: _OR_, _AND_, _NOT_
+
     type or struct {
         lhs node
         rhs node
@@ -131,6 +144,7 @@ http://www.weigend.de
         return o.lhs.Eval(vars) || o.rhs.Eval(vars)
     }
 - Implement leaf nodes: _var_
+
     func (v *val) Eval(vars map[string]bool) bool {
         return vars[v.name] // missing vars will be evaluated to false!
     }
@@ -140,6 +154,7 @@ http://www.weigend.de
 * How to implement this in Go? Second Step: Parsing
 - Implement all parser rules: _expression_, _term_, _factor_
 - The rule _expression_ _::=_ _<term>_ _{<or>_ _<term>}_ as code:
+
     func (p *Parser) expression() {
         p.term() // an expression always has a term
         for p.token == "|" { // maybe the term is followed by 'or' and another term
@@ -150,6 +165,7 @@ http://www.weigend.de
         }
     }
 - Put everything together
+
     p := NewParser(NewLexer("a & b | !c"))
     vars := map[string]bool{"a": true, "b": true, "c": false}
     p.Eval(vars) // true
@@ -170,7 +186,7 @@ http://www.weigend.de
 - Duration: 10 minutes
 - You are anonymous
 - Code: 49 21 09
-.link menti.com
+.link https://www.menti.com
 
 
 
@@ -180,18 +196,24 @@ http://www.weigend.de
 
 
 * And now... ANTLR
-- 1: Get ANTLR.
-    go get github.com/antlr/antlr4/runtime/Go/antlr
-- 2: Define Grammar
-    grammar bool;
-    expression : term | OR expression
-    term : factor | AND factor ...
+- 1: Get ANTLR (tool) and the Go runtime
 
-- 3: Generate Lexer and Parser
-    antlr4 -Dlanguage=Go MyGrammar.g4
+    go get github.com/antlr4-go/antlr/v4
+- 2: Define Grammar (file Bool.g4 - the grammar name must match the file name)
 
-- 4: Use the generated code
-    bool_parser.go, bool_lexer.go, ...
+    grammar Bool;
+    expression : term (OR term)* ;
+    term       : factor (AND factor)* ;
+    factor     : VAR | NOT factor | '(' expression ')' ;
+    OR  : '|' ;
+    AND : '&' ;
+    NOT : '!' ;
+    VAR : [a-zA-Z0-9]+ ;
+    WS  : [ \t\r\n]+ -> skip ;
+
+- 3: Generate Lexer and Parser and use the generated code (bool_parser.go, bool_lexer.go, ...)
+
+    antlr4 -Dlanguage=Go Bool.g4
 
 .link https://github.com/antlr/antlr4/blob/master/doc/go-target.md (Quickstart ANTLR4 for Go)
 

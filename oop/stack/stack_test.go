@@ -16,27 +16,20 @@ func TestStack(t *testing.T) {
 	s.Push("2")
 	s.Push("3")
 
-	val, err := s.Pop()
-	if err != nil || val != "3" {
-		t.Error("Pop() did not return 3")
-	}
-
-	val, err = s.Pop()
-	if err != nil || val != "2" {
-		t.Error("Pop() did not return 2")
-	}
-
-	val, err = s.Pop()
-	if err != nil || val != "1" {
-		t.Error("Pop() did not return 1")
+	for _, want := range []string{"3", "2", "1"} {
+		val, err := s.Pop() // val is a string - no type assertion
+		if err != nil || val != want {
+			t.Errorf("Pop() = %q, %v; want %q", val, err, want)
+		}
 	}
 
 	// Test error handling for empty stack (idiomatic Go)
-	_, err = s.Pop()
-	if err == nil {
+	if _, err := s.Pop(); err == nil {
 		t.Error("Pop() on empty stack should return error")
 	}
 }
+
+// END1 OMIT
 
 func TestStackWithRational(t *testing.T) {
 	// Rational stack using generics

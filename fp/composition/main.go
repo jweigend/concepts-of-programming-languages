@@ -16,8 +16,7 @@ func main() {
 
 	fmt.Printf("%v\n", gf(2)) // --> 5
 
-	// Generic Composition
-	type any interface{}
+	// Generic Composition (any is a predeclared alias for interface{} since Go 1.18)
 	type function func(any) any
 
 	compose := func(g, f function) function {

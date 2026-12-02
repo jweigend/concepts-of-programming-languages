@@ -10,7 +10,8 @@ import "sync"
 // It blocks a reader when it is empty and a writer when it is full.
 type BlockingQueue struct {
 	m        sync.Mutex
-	c        sync.Cond
+	notEmpty *sync.Cond // signaled when an item was put (waiting readers)
+	notFull  *sync.Cond // signaled when an item was taken (waiting writers)
 	data     []interface{}
 	capacity int
 }
@@ -18,40 +19,41 @@ type BlockingQueue struct {
 // NewBlockingQueue constructs a BlockingQueue with a given capacity.
 func NewBlockingQueue(capacity int) *BlockingQueue {
 	q := new(BlockingQueue)
-	q.c = sync.Cond{L: &q.m}
+	q.notEmpty = sync.NewCond(&q.m)
+	q.notFull = sync.NewCond(&q.m)
 	q.capacity = capacity
 	return q
 }
 
-// A1
+// A1 OMIT
 
 // Put puts an item in the queue and blocks if the queue is full.
 func (q *BlockingQueue) Put(item interface{}) {
-	q.c.L.Lock()
-	defer q.c.L.Unlock()
+	q.m.Lock()
+	defer q.m.Unlock()
 
 	for q.isFull() {
-		q.c.Wait()
+		q.notFull.Wait()
 	}
 	q.data = append(q.data, item)
-	q.c.Signal()
+	q.notEmpty.Signal()
 }
 
 // Take takes an item from the queue and blocks if the queue is empty.
 func (q *BlockingQueue) Take() interface{} {
-	q.c.L.Lock()
-	defer q.c.L.Unlock()
+	q.m.Lock()
+	defer q.m.Unlock()
 
 	for q.isEmpty() {
-		q.c.Wait()
+		q.notEmpty.Wait()
 	}
 	result := q.data[0]
 	q.data = q.data[1:len(q.data)]
-	q.c.Signal()
+	q.notFull.Signal()
 	return result
 }
 
-// A2
+// A2 OMIT
 
 // isFull returns true if the capacity is reached.
 func (q *BlockingQueue) isFull() bool {

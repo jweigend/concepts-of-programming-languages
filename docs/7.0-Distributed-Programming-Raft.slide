@@ -26,27 +26,29 @@ Distributed consensus is the problem of how to achieve consistency in distribute
 * The CAP Theorem
 In a distributed system the following requirements can be met:
 
-- *Consistency*  - Data is the same across the cluster, so you can read or write from/to any node and get the same data.
-- *Availability* - The system stays available even if one or more members go down
-- *Partition* *Tolerance* - If parts of the system lose connection to other parts, the system stays alive
+- *Consistency*  - Every read returns the most recent write, no matter which node is asked (formally: linearizability)
+- *Availability* - Every request to a non-failing node receives a response (no error, no timeout)
+- *Partition* *Tolerance* - The system keeps working even if messages between parts of the system are lost (network partition)
 
 Pick Two: Only two requirements can be met -> CP, AP are typical (CA does not exist)
 .link https://codahale.com/you-cant-sacrifice-partition-tolerance/
 
 * Securing C and P
-- All known algorithms use the concept of a quorum to detect network partition problems
+- Most practical algorithms (Multi-Paxos, Raft, ZAB) use the concept of a quorum (majority) to deal with network partitions
 - Only the partition with the majority of nodes stays alive to ensure consistency
-- All known algorithms use the concept of a Master or Leader node to control replication
-- All known algorithms use a replicated log and implement a two phase commit
+- They use a Leader node to control replication (Basic Paxos and EPaxos work without a stable leader)
+- They use a replicated log: an entry is committed as soon as a majority has persisted it
 
-* Two Phase Commit
-Phases:
+* Replicated Log: Replicate and Commit
+Steps:
 
-- Prepare Phase - Data is persisted on all members. Data is not visible but stored.
+- Replicate - The leader appends the entry to its log and sends it to all followers. The followers persist it. Data is not yet visible.
 
-- Commit Phase - Persisted data will be loaded into memory. Data gets visible.
+- Commit - As soon as a majority has persisted the entry, the leader commits it and applies it to its state machine. The followers apply it with the next message. Data gets visible.
 
-- This is typically implemented with an append only log (transaction log) and a state machine which reads the log entries and loads them into memory.
+- Unlike the classic two-phase commit (2PC), a majority is sufficient: 2PC needs the agreement of all participants and blocks if the coordinator fails.
+
+- The log is append only (like a transaction log). A state machine applies the committed entries in log order.
 
 * What is Raft?
 - Raft is a protocol for distributed consensus
@@ -62,19 +64,19 @@ Phases:
 
 * Who uses Raft?
 - etcd - The Cloud Native key value store -> Part of Kubernetes!
-- Docker Swarm - Docker in cluster mode
+- Docker Swarm (swarmkit) - Docker in cluster mode
 - dgraph - A Scalable, Distributed, Low Latency, High Throughput Graph Database
 - tikv - A Distributed transactional key value database powered by Rust and Raft
-- swarmkit - A toolkit for orchestrating distributed systems at any scale.
-- chain core - Software for operating permissioned, multi-asset blockchain networks
-- Elasticsearch - Distributed Search engine (=document oriented database)
+- Consul - Service discovery and configuration (HashiCorp)
+- CockroachDB - Distributed SQL database
 - ...
 
 * The Raft Algorithm
-- Raft is based on a replicated state machine with the states: *FOLLOWER*, *CANDIDATE* and *LEADER*
+- Raft implements a replicated state machine: all nodes apply the same log entries in the same order
+- Each node is in one of three roles: *FOLLOWER*, *CANDIDATE* or *LEADER*
 - All nodes start in the FOLLOWER state
 - The leader is responsible for sending heartbeat message to all members
-- The leader is responsible to replicate data to all other nodes (2 phase commit)
+- The leader is responsible to replicate data to all other nodes (committed when a majority has stored it)
 - If a member does not receive a leader message in a random timeout interval, an election starts
 - During an election a candidate sends vote messages to all cluster members
 - The election is won, if a quorum (>50% = n/2 + 1) of members respond with OK
@@ -89,18 +91,17 @@ Phases:
 
 * Implementing Raft with Go
 The most prominent implementation is the Raft implementation of etcd (Part of Kubernetes)
-.link https://github.com/etcd-io/etcd/tree/master/raft
+.link https://github.com/etcd-io/raft
 This implementation is highly optimized and abstracts from the Raft paper
 
 Other implementations
 .link https://github.com/hashicorp/raft
-.link https://github.com/cloudflare/go-raft
 .link https://github.com/peterbourgon/raft
 .link https://raft.github.io/raft.pdf Read the Raft paper for specification
 
 * Is it possible to build your own Raft implementation?
 Requirements and Decisions
-- We want to stay as close as possible to the original specification
+- We want to stay as close as possible to the original specification (the implementation covers the leader election; log replication is not implemented)
 - We want to make a Raft cluster local testable (as single process)
 - We want to use gRPC as middleware
 .link https://github.com/jweigend/concepts-of-programming-languages/tree/master/dp/kvstore/core/raft
@@ -123,7 +124,7 @@ Requirements and Decisions
 .code ../dp/kvstore/core/raft/node.go /type Node/,28
 
 * Step IV - Write Tests 
-.code ../dp/kvstore/core/raft/node_test.go /TestElection/,33
+.code ../dp/kvstore/core/raft/node_test.go /TestElection/,30
 
 * Interesting Parts
 - Statemachine 

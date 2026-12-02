@@ -12,6 +12,7 @@ import (
 
 	"github.com/jweigend/concepts-of-programming-languages/dp/idserv/remote/idserv"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials/insecure"
 )
 
 const (
@@ -27,7 +28,7 @@ type Proxy struct {
 // NewProxy creates a Proxy and starts the server connection
 func NewProxy() *Proxy {
 	p := new(Proxy)
-	conn, err := grpc.Dial(address, grpc.WithInsecure())
+	conn, err := grpc.NewClient(address, grpc.WithTransportCredentials(insecure.NewCredentials()))
 	if err != nil {
 		panic(fmt.Sprintf("did not connect: %v", err))
 	}

@@ -118,28 +118,92 @@ def count_slides(driver):
     return 1
 
 
+# Print style that mirrors the screen layout of the 'present' tool
+# (see golang.org/x/tools/cmd/present/static/styles.css, @media screen).
+# SLIDE_WIDTH is replaced with 900 (standard) or 1100 (layout-widescreen).
+PRINT_CSS = """
+@media print {
+  html, body {
+    margin: 0 !important; padding: 0 !important;
+    height: auto !important; overflow: visible !important;
+    background: white !important;
+    /* Chrome (seen with 158) drops regular weight Open Sans text from the
+       PDF with the default text-rendering - optimizeLegibility avoids this */
+    text-rendering: optimizeLegibility !important;
+  }
+  .slides {
+    position: static !important; transform: none !important;
+    width: SLIDE_WIDTHpx !important; height: auto !important;
+  }
+  .slides > article {
+    display: block !important;
+    position: relative !important;
+    left: auto !important; top: auto !important;
+    margin: 0 !important;
+    width: SLIDE_WIDTHpx !important; height: 700px !important;
+    padding: 40px 60px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    transform: none !important;
+    border: none !important; border-radius: 0 !important;
+    break-after: page; page-break-after: always;
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  .slides.layout-faux-widescreen > article { padding: 40px 160px !important; }
+  .slides > article:last-child { break-after: auto; page-break-after: auto; }
+  /* present's own print style moves h2 down by 400px - use the screen position */
+  h2 { position: absolute !important; bottom: 150px !important; margin: 0 !important; }
+  /* present's print style appends every URL after a link - not shown on screen */
+  a:link:after, a:visited:after { content: none !important; }
+  /* no "Run" buttons of playground snippets in the PDF */
+  .slide-area, #help, .buttons { display: none !important; }
+}
+"""
+
+
 def generate_pdf_for_slide(driver, base_url, slide_file, output_dir, wait_time=3):
     """Generate PDF for a single slide file using print mode.
 
     slide_file is the path relative to the docs directory (e.g. 'talks/raft/x.slide').
     The PDF is written next to the slide file.
     """
-    slide_url = f"{base_url}/{slide_file}?print"
+    slide_url = f"{base_url}/{slide_file}"
     output_dir = output_dir / Path(slide_file).parent
     output_path = output_dir / f"{Path(slide_file).stem}.pdf"
     temp_path = output_dir / f"{Path(slide_file).stem}.tmp.pdf"
-    
+
     print(f"  {slide_file}...", end=" ", flush=True)
     driver.get(slide_url)
     time.sleep(wait_time)
-    
-    # Generate PDF
+
+    # The slide layout of 'present' (900x700 or 1100x700 card, padding,
+    # positioning) is only defined for @media screen. Inject a print style that
+    # reproduces it: one page per slide, page size = slide size.
+    # present uses 1100px wide slides if the layout is (faux-)widescreen.
+    slide_width = driver.execute_script(
+        "var c = document.querySelector('.slides').classList;"
+        "return (c.contains('layout-widescreen') || c.contains('layout-faux-widescreen')) ? 1100 : 900;"
+    )
+    driver.execute_script(
+        "var s = document.createElement('style');"
+        "s.textContent = arguments[0];"
+        "document.head.appendChild(s);",
+        PRINT_CSS.replace("SLIDE_WIDTH", str(slide_width)),
+    )
+    # Wait until the web fonts (Open Sans, Droid Sans Mono) are loaded
+    driver.execute_async_script(
+        "var done = arguments[arguments.length - 1];"
+        "document.fonts.ready.then(function() { done(true); });"
+    )
+
+    # Generate PDF with page size = slide size (CSS px at 96 dpi).
+    # present's own print style sets "@page { size: A4 landscape }", so the
+    # paper size is given explicitly here.
     result = driver.execute_cdp_cmd("Page.printToPDF", {
-        "landscape": True,
         "printBackground": True,
         "preferCSSPageSize": False,
-        "paperWidth": 11,
-        "paperHeight": 8.5,
+        "paperWidth": slide_width / 96,
+        "paperHeight": 700 / 96,
         "marginTop": 0,
         "marginBottom": 0,
         "marginLeft": 0,

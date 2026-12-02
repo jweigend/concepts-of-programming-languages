@@ -8,7 +8,7 @@ This directory contains examples demonstrating **functional programming concepts
 
 | Directory | Topic | Description |
 |-----------|-------|-------------|
-| `clojures/` | Closures | Functions capturing environment variables |
+| `closures/` | Closures | Functions capturing environment variables |
 | `composition/` | Composition | Combining functions (g∘f) |
 | `lambdacalculus/` | Lambda Calculus | Church numerals and pure functions |
 | `parser/` | Parser Combinators | Functional parsing approach |

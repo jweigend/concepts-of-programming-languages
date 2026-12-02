@@ -71,7 +71,7 @@ func (r *ResourceManager) Release(processName string, resourceName string) {
 	defer r.m.Unlock()
 
 	r.graph.RemoveLink(resourceName, processName)
-	r.c.Signal()
+	r.c.Broadcast() // waiting processes may wait for different resources -> wake up all
 }
 
 /**
@@ -87,5 +87,7 @@ func (r *ResourceManager) resourceIsInUse(resourceName string, processName strin
 }
 
 func (r *ResourceManager) String() string {
+	r.m.Lock()
+	defer r.m.Unlock()
 	return fmt.Sprintf("%v", r.graph.String())
 }

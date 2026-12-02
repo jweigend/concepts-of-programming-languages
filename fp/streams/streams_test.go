@@ -4,6 +4,7 @@ package streams
 
 import (
 	"fmt"
+	"maps"
 	"strings"
 	"testing"
 )
@@ -23,6 +24,7 @@ func TestMapFilterReduce(t *testing.T) {
 	if result != "A,B,C,D" {
 		t.Errorf("Result should be 'A,B,C,D' but is: %v", result)
 	}
+	// ... the same chain with inline lambdas follows below
 	// EOF OMIT
 
 	// Lambda (inline) - now type-safe, no type assertions needed!
@@ -52,8 +54,6 @@ func toUpperCase(s string) string {
 	return strings.ToUpper(s)
 }
 
-//EOF OMIT
-
 // notDigit returns true if the string contains no digits.
 func notDigit(s string) bool {
 	for _, v := range s {
@@ -70,11 +70,8 @@ func concat(a, b string) string {
 }
 
 // WC OMIT
-//
-// ========================
-// Classic wordcount sample
-// ========================
 
+// TestWordCount is the classic word count sample.
 func TestWordCount(t *testing.T) {
 	words := []string{"a", "a", "b", "b", "D", "a"}
 
@@ -91,14 +88,9 @@ func TestWordCount(t *testing.T) {
 	fmt.Println()
 
 	// Verify counts
-	if wordCounts["a"] != 3 {
-		t.Errorf("Expected 'a' count to be 3, got %d", wordCounts["a"])
-	}
-	if wordCounts["b"] != 2 {
-		t.Errorf("Expected 'b' count to be 2, got %d", wordCounts["b"])
-	}
-	if wordCounts["D"] != 1 {
-		t.Errorf("Expected 'D' count to be 1, got %d", wordCounts["D"])
+	want := map[string]int{"a": 3, "b": 2, "D": 1}
+	if !maps.Equal(wordCounts, want) {
+		t.Errorf("Expected %v, got %v", want, wordCounts)
 	}
 }
 

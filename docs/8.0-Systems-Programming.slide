@@ -18,12 +18,12 @@ leading to the effective execution of application software on the computer syste
 Typical programs include the operating system and firmware, programming tools such as compilers, assemblers, I/O routines, interpreters, scheduler, loaders and linkers as well as the runtime libraries of the computer programming languages."
 
 * Systems Programming Today
-Today's OSs are built on a kernel of Assembler and C-Code (Linux, OSX/Darwin, Win32) 
+Today's OS kernels are mostly built with Assembler and C code (Linux, macOS/Darwin, Windows NT) – Rust is used in the Linux kernel since 6.1 
 This includes the Kernel, Drivers, Graphics Subsystem, HAL ...
 The higher layers are built in languages with good support to call C or Assembler code (C, C++, Objective C)
 Tools and Low Level Applications on top are typically written in languages like Python, Perl, C++, Go
 High-level Applications are written in any Programming Language like Java, Ruby, JS ...
-.image https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Priv_rings.svg/2560px-Priv_rings.svg.png 300 400
+.image https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Priv_rings.svg/1280px-Priv_rings.svg.png 270 360
  
 * Calling C Code from Go with cgo
 
@@ -82,7 +82,7 @@ Also: opaque data (behind void *) to []byte
     // C pointer, length to Go []byte
     func C.GoBytes(unsafe.Pointer, C.int) []byte
 
-.link https://golang.org/cmd/cgo/ 
+.link https://pkg.go.dev/cmd/cgo 
 
 * Platform/OS Programming with Go 
 
@@ -93,31 +93,36 @@ The packages os and runtime encapsulate platform dependent APIs
 
 * The OS Package
 - Access to the standard I/O streams 
+
     os.Stdin
     os.Stdout
     os.Stderr
 - Functions for executing processes (os/exec)
+
     cmd := exec.Command(path, args)
 - Access to the environment 
+
     os.Getenv("FOO")
     os.Setenv("FOO", "1")
 - Access to files, directories, pipes, ...
+
     f, err := os.Open("/tmp/dat") // f.Read() / f.Write() / f.Seek()
-.link https://golang.org/pkg/os/
+.link https://pkg.go.dev/os
 
 * The Runtime Package
 Package runtime contains operations that interact with Go's runtime system, such as functions to control goroutines. It also includes the low-level type information used by the reflect package.
 
-.link https://golang.org/pkg/runtime/
+.link https://pkg.go.dev/runtime
 
 * Platform dependent programming with Go 
-- The Go syscall package has platform dependent functionality which is different per OS
-- Go has a wrapper package to use the C syscall function (#include<sys/syscall>)  
+- The Go syscall package is platform dependent (different per OS)
+- syscall and golang.org/x/sys/unix call the system calls directly (in assembler, not via the C library) - like syscall(2) from <sys/syscall.h> in C
+- The syscall package is frozen: new code should use golang.org/x/sys
 
-.play ../sp/samples/syscall/pid.go
+.play ../sp/samples/syscall/pid.go /^import/,$
 
-.link https://golang.org/pkg/syscall/
-.link https://godoc.org/golang.org/x/sys
+.link https://pkg.go.dev/syscall
+.link https://pkg.go.dev/golang.org/x/sys
 
 * Building a Container from Scratch
 
@@ -128,8 +133,8 @@ Package runtime contains operations that interact with Go's runtime system, such
 
 - Containers are started from container images. An image packs the application together with the required libraries and tools. 
 - In many cases a full unix filesystem is packed inside the image. 
-- An image for a Go application could be empty, since Go has static linking. 
-- The required dependent code is linked into the binary.  
+- An image for a Go application could be empty, since Go links statically (without cgo: CGO_ENABLED=0). 
+- The required dependent code is linked into the binary. Files like CA certificates or time zone data must be added if needed.
 
 * Change Root (chroot)
 A chroot on Unix operating systems is an operation that changes the apparent root directory for the current running process and its children. A program that is run in such a modified environment cannot name (and therefore normally cannot access) files outside the designated directory tree. The term "chroot" may refer to the chroot(2) system call or the chroot(8) wrapper program. The modified environment is called a chroot jail.
@@ -229,11 +234,13 @@ The child() function is called in the new process and configures the new namespa
 
 * Clone flags
 - CLONE_NEWNS (since Linux 2.4.19)
+
     If CLONE_NEWNS is set, the cloned child is started in a new
     mount namespace, initialized with a copy of the namespace of
     the parent.  If CLONE_NEWNS is not set, the child lives in the
     same mount namespace as the parent.
 - CLONE_NEWUTS (since Linux 2.6.19)
+
     If CLONE_NEWUTS is set, then create the process in a new UTS
     namespace, whose identifiers are initialized by duplicating
     the identifiers from the UTS namespace of the calling process.
@@ -241,6 +248,7 @@ The child() function is called in the new process and configures the new namespa
     created in the same UTS namespace as the calling process.
     This flag is intended for the implementation of containers.
 - CLONE_NEWPID (since Linux 2.6.24)
+
     If CLONE_NEWPID is set, then create the process in a new PID
     namespace.  If this flag is not set, then (as with fork(2))
     the process is created in the same PID namespace as the
@@ -271,15 +279,14 @@ The child() function is called in the new process and configures the new namespa
 
 * CGroup Initialization limits Resource Consumption of Container
 
+    // cgroup v2 (one unified hierarchy) - the default on current Linux distributions
     func cg() {
-        cgroups := "/sys/fs/cgroup/"
-        pids := filepath.Join(cgroups, "pids")
-        os.Mkdir(filepath.Join(pids, "container"), 0755)
-        must(ioutil.WriteFile(filepath.Join(pids, "container/pids.max"), []byte("20"), 0700))
-        // Removes the new cgroup in place after the container exits
-        must(ioutil.WriteFile(filepath.Join(pids, "container/notify_on_release"), []byte("1"), 0700))
-        must(ioutil.WriteFile(filepath.Join(pids, "container/cgroup.procs"), []byte(strconv.Itoa(os.Getpid())), 0700))
-        ...
+        cgroup := "/sys/fs/cgroup/container"
+        os.Mkdir(cgroup, 0755)
+        must(os.WriteFile(filepath.Join(cgroup, "pids.max"), []byte("20"), 0644))
+        // Move this process (and all its future children) into the new cgroup.
+        // The empty cgroup can be removed with os.Remove(cgroup) after the container has exited.
+        must(os.WriteFile(filepath.Join(cgroup, "cgroup.procs"), []byte(strconv.Itoa(os.Getpid())), 0644))
     }
 
 
@@ -288,7 +295,7 @@ The child() function is called in the new process and configures the new namespa
 
 * Summary 
 - Go is an excellent language for system programming
-- The cgo C interface is easy to use and does not require separate tooling
+- The cgo C interface is easy to use – it only requires a C compiler (gcc/clang)
 - You can implement the main functionality of a Linux container in less than 50 lines 
 - The os, runtime packages enable platform independent programming (like in Java)
 - The syscall and x/sys packages enable platform dependent programming (to access platform specific functionality)

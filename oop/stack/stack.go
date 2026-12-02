@@ -33,6 +33,8 @@ func (s *Stack[T]) Push(value T) {
 	s.data = append(s.data, value)
 }
 
+// END1 OMIT
+
 // Pop pops a value from the stack. Returns error if empty (idiomatic Go).
 func (s *Stack[T]) Pop() (T, error) {
 	var zero T

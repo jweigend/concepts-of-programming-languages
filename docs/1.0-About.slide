@@ -30,29 +30,25 @@ http://www.weigend.de
 
 Lecture 1 - *Introduction*
 
-Lecture 2 - *Basic* *Language* *Overview*
+Lecture 2 - *Basics* *and* *OOP* - Part I
 
-Lecture 3 - *OOP* *with* *Go*
+Lecture 3 - *OOP* *with* *Go* - Part II
 
-Lecture 4 - *Functional* *Programming*
+Lecture 4 - *Building* *Parsers*
 
-Lecture 5 - *Functional* *Parsers*
+Lecture 5 - *Functional* *Programming*
 
-Lecture 6 - *Parallel* *Programming* - Part I
-
-Lecture 7 - *Parallel* *Programming* - Part II
-
-Lecture 8 - *Distributed* *Programming* - Part I
-
-Lecture 9 - *Distributed* *Programming* - Part II
-
-Lecture 10 - *Microservices*
+Lecture 6 - *Concurrent* *Programming*
 
 * Lectures
 
-Lecture 11 - *Systems* *Programming*
+Lecture 7 - *Distributed* *Programming* (Raft)
 
-Lecture 12 - *Summary*
+Lecture 8 - *Systems* *Programming*
+
+Lecture 9 - *Enterprise* *Programming* *with* *Modules*
+
+Study Work - *Presentations*
 
 
 * Structure of this course
@@ -75,6 +71,7 @@ GitHub: PDFs, Sources, Slides (Go Present Tool)
 15 Minutes presentation + 5-10 pages AsciiDoc document (written in English)
 
 - Compare Go *OOP* (Object Oriented Programming) with:
+
     Smalltalk 
     C++ 
     Eiffel 
@@ -83,6 +80,7 @@ GitHub: PDFs, Sources, Slides (Go Present Tool)
     Lua 
 
 - Compare Go *FP* (Functional Programming) with:
+
     Haskell 
     Clojure 
     F# 
@@ -90,6 +88,7 @@ GitHub: PDFs, Sources, Slides (Go Present Tool)
 * Semester Work
 
 - Compare Go *SP* (Systems Programming) with:
+
     C
     C++ 
     Rust 
@@ -98,6 +97,7 @@ GitHub: PDFs, Sources, Slides (Go Present Tool)
     Swift
 
 - Compare Go *Concurrency* with:
+
     Erlang 
     Scala Actors 
     D 
@@ -106,12 +106,14 @@ GitHub: PDFs, Sources, Slides (Go Present Tool)
 * Semester Work
 
 - Compare Go *Distributed* *Programming* with:
+
     JavaScript / Node.js
     C++
     Java / Quarkus
     Python
 
 - Compare *Go* with:
+
     TypeScript 
     Ruby 
     Python 
@@ -122,8 +124,7 @@ GitHub: PDFs, Sources, Slides (Go Present Tool)
 
 
 * Books
-Donovan, Kernighan: The Go Programming Language 
-.image https://d3by36x8sj6cra.cloudfront.net/assets/images/book/large/9780/1341/9780134190440.jpg 200 200
+Donovan, Kernighan: The Go Programming Language (Addison-Wesley)
+.link https://www.gopl.io
 
-Sebesta: Concepts of Programming Languages 
-.image https://img.yumpu.com/59461192/1/358x441/concepts-of-programming-languages-robert-w-sebesta.jpg?quality=85 200 200
+Sebesta: Concepts of Programming Languages (Pearson)

@@ -12,8 +12,8 @@ http://www.weigend.de
 * Golang
 - Go is an open source programming language for distributed and parallel systems
 - Go addresses the problems of C++ backend development at Google
-- The Go core team is prominent: Robert Griesemer (Hotspot VM), Ken Thompson (UX / B) and Rob Pike (UTF-8)
-- Go has been actively developed since 2009 (current version 1.24)
+- The Go core team is prominent: Robert Griesemer (Hotspot VM), Ken Thompson (Unix / B) and Rob Pike (UTF-8)
+- Go has been actively developed since 2009 (current version 1.27)
 - Go is *THE* language behind the Cloud Native Stack
 .link https://www.cncf.io/
 .image ./img/01-cncf-projects.png 100 1024
@@ -23,9 +23,9 @@ http://www.weigend.de
 - Compiled (cross compiler for OS: Mac, Windows, Linux and CPU: ARM, x86 + AMD64)
 - Static type system with runtime support (Reflection, Dynamic Types)
 - Static linker (Single Binary) -> Ideal for Docker containers
-- Focus on fast compile times (the entire Go codebase compiles in <10 seconds)
+- Focus on fast compile times (the standard library, ~2 million lines, compiles in ~15 seconds)
 - Simple (fewer keywords than C - 25/32)
-- Object-oriented, Functional, Parallel, Modular (vgo) and Versioned
+- Object-oriented, Functional, Parallel, Modular (Go Modules) and Versioned
 
 * Hello World
 .play ../basics/hello/main.go
@@ -54,7 +54,10 @@ http://www.weigend.de
     var f64 float64
     var c64 complex64   // complex
     var c128 complex128
-    var st struct {x,z,y int, struct {color int}}
+    var st struct {
+        x, y, z int
+        color   struct{ c int }
+    }
 
 
 * Functions and Control Structures: Example Palindrome
@@ -75,7 +78,7 @@ http://www.weigend.de
 .code ../basics/palindrome/palindrome.go /IsPalindrome2/,/END2 OMIT/
 - The rune type is an alias for int32 and can store all UTF-8 characters
 - []rune(string) converts a string into a slice of runes
-- The range operator has two return values: the position and the current value
+- The range clause returns two values: the position and the current value
 	pos, ch := range runes
 
 * Functions and Control Structures: Example String Reverse (UTF-8)
@@ -91,10 +94,10 @@ http://www.weigend.de
     var array = [3]int{1, 2, 3}
     fmt.Println(array) // -> [1 2 3]
 
-    slice := array[:] // len(slice) == 3, cap(slice) == 4
+    slice := array[:] // len(slice) == 3, cap(slice) == 3
 
-    slice = append(slice, 4) // len(slice) == 4, cap(slice) == 4 
-    slice = append(slice, 5) // len(slice) == 5, cap(slice) == 8 
+    slice = append(slice, 4) // len(slice) == 4, cap(slice) == 6
+    slice = append(slice, 5) // len(slice) == 5, cap(slice) == 6
 
     fmt.Printf("%v\n", slice) // -> [1 2 3 4 5]
     fmt.Printf("%v\n", array) // -> [1 2 3]
@@ -102,24 +105,24 @@ http://www.weigend.de
 * Functions and Control Structures: Example Palindrome (Reverse)
 .code ../basics/palindrome/palindrome.go /IsPalindrome3/,/END3 OMIT/
 - Strings, arrays are compared in Go with ==
-- Slices, Maps are compared with cmp.Equal 
+- Slices and maps are compared with slices.Equal and maps.Equal (since Go 1.21)
 
-* Special comparison with the cmp package
-    opt := cmp.Comparer(func(x, y float64) bool {
+* Special comparison with slices.EqualFunc
+    equal := func(x, y float64) bool {
         delta := math.Abs(x - y)
         mean := math.Abs(x+y) / 2.0
         return delta/mean < 0.00001
-    })
+    }
 
     x := []float64{1.0, 1.1, 1.2, math.Pi}
     y := []float64{1.0, 1.1, 1.2, 3.14159265359} // Accurate enough to Pi
     z := []float64{1.0, 1.1, 1.2, 3.1415}        // Diverges too far from Pi
 
-    fmt.Println(cmp.Equal(x, y, opt)) // -> true
-    fmt.Println(cmp.Equal(y, z, opt)) // -> false
-    fmt.Println(cmp.Equal(z, x, opt)) // -> false
+    fmt.Println(slices.EqualFunc(x, y, equal)) // -> true
+    fmt.Println(slices.EqualFunc(y, z, equal)) // -> false
+    fmt.Println(slices.EqualFunc(z, x, equal)) // -> false
 
-- Comparator (Comparer) is optional (as in Java)
+- The comparison function is passed as a parameter (like a Comparator in Java)
 
 * Pointer I
 .code ../basics/swap/main.go /func swap1/,/END1 OMIT/
@@ -140,7 +143,7 @@ http://www.weigend.de
 
 * Exercise 2.1
 .link https://github.com/jweigend/concepts-of-programming-languages/blob/master/docs/exercises/Exercise2.1.md
-.image ./img/02-exercise.png 500 700
+.image ./img/02-exercise.png 470 658
 
 * public static void
 - Thoughts about language design:
@@ -150,6 +153,8 @@ http://www.weigend.de
 * Go has no classes but types and functions
 .code ../oop/rational/rational.go /Rational/,/END1 OMIT/
 .code ../oop/rational/rational.go /Multiply/,/Multiply OMIT/
+
+* Constructor Functions instead of Constructors
 .code ../oop/rational/rational.go /NewRational/,/END2 OMIT/
 
 * The typical OO Syntax (object.method()) is supported in Go
@@ -167,15 +172,17 @@ http://www.weigend.de
       return fmt.Sprintf("%x", int64(n))
   }
 
-* Generic Containers with Go 1.18+ Generics
-.code ../oop/stack/stack.go /Stack/,/END OMIT/
+* Generic Containers with Go 1.18+ Generics (1/2)
+.code ../oop/stack/stack.go /Stack/,/END1 OMIT/
+
+* Generic Containers with Go 1.18+ Generics (2/2)
+.code ../oop/stack/stack.go /Pop pops/,/END OMIT/
 
 * Type-safe Stack Usage
-.code ../oop/stack/stack_test.go /TestStack/,/END OMIT/
-- With generics, no type assertions are needed
+.code ../oop/stack/stack_test.go /func TestStack\(/,/END1 OMIT/
+- With generics, no type assertions are needed - compile-time type safety
 - Error handling instead of panic (idiomatic Go)
-- Compile-time type safety
 
 * Exercise 2.2
 .link https://github.com/jweigend/concepts-of-programming-languages/blob/master/docs/exercises/Exercise2.2.md
-.image ./img/02-exercise.png 500 700
+.image ./img/02-exercise.png 470 658

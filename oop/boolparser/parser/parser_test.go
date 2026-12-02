@@ -62,3 +62,12 @@ func TestParser_Eval(t *testing.T) {
 		t.Error(fmt.Sprintf("Wrong string representation: %v", p.String()))
 	}
 }
+
+func TestParser_UnknownSymbol(t *testing.T) {
+	defer func() {
+		if recover() == nil {
+			t.Error("Unknown symbol '$' should cause a panic")
+		}
+	}()
+	NewParser(lexer.NewLexer("a & $"))
+}

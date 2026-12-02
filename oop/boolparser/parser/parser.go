@@ -99,7 +99,7 @@ func (p *Parser) factor() {
 	}
 }
 
-// isVar checks if a token is a identifier which starts with an ASCII Letter.
+// isVar checks if a token is an identifier consisting only of ASCII letters and digits.
 func isVar(token string) bool {
 	if len(token) == 0 {
 		panic("Empty token!")
@@ -108,4 +108,4 @@ func isVar(token string) bool {
 }
 
 // Regex for vars.
-var validVar = regexp.MustCompile("[a-zA-Z0-9]*")
+var validVar = regexp.MustCompile("^[a-zA-Z0-9]+$")

@@ -27,8 +27,6 @@ func TestElection(t *testing.T) {
 	if !ok {
 		t.Error(err)
 	}
-
-	cluster.StopAll()
 }
 
 func TestFailover(t *testing.T) {

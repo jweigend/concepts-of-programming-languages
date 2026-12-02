@@ -20,7 +20,7 @@ http://www.weigend.de
 - In Java this can be done with delegation.
 - Syntactically it is similar to inheritance in Java
 - Access to embedded field is identical to a normal field inside a struct
-- Overriding of methods is supported, overloading is not!
+- Methods of the embedded type can be redefined (shadowed) – but without late binding. Overloading is not supported
 
 * Interfaces and Polymorphism
 .play ../oop/polymorphism/polymorphism.go /func main/,/END2 OMIT/
@@ -31,7 +31,7 @@ http://www.weigend.de
 
 * A type implements an interface when providing the required methods
 .code ../oop/mail/smtp/sender.go /Package/,/END OMIT/
-- Import references fully qualified VC directories in $GOPATH/src
+- Import paths are fully qualified module paths (e.g. github.com/user/repo/package), no $GOPATH needed
 
 * The Go interface can be used as in Java
 .code ../oop/mail/client/client.go /Package/,/EOF OMIT/
@@ -39,12 +39,12 @@ http://www.weigend.de
 * Summary
 - Several interfaces can be put together to form an interface
 - Go does not support inheritance but type embedding (delegation without syntactic ballast)
-- Go supports polymorphism only via interfaces, not through classes
+- Go supports subtype polymorphism only via interfaces, not through classes (plus parametric polymorphism with generics since Go 1.18)
 - Interfaces with one method end with the ending "er" (Stringer, Writer, Reader...)
 .link https://youtu.be/Ng8m5VXsn8Q?t=414
 
 * Exercise 3
-.image ./img/03-exercise.png 600 800
+.image ./img/03-exercise.png 576 768
 
 * Exercise 
 - Implement the UML diagram with Go

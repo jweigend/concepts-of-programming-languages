@@ -10,7 +10,7 @@ http://www.weigend.de
 @johannesweigend
 
 * Gopher
-.image https://talks.golang.org/2012/10things/gopher.jpg
+.image https://go.dev/talks/2012/10things/gopher.jpg 540 427
 
 * Why Go?
 - Go is the major language behind the Cloud Native Stack
@@ -25,6 +25,8 @@ http://www.weigend.de
 
 * Palindrome
 .code ../basics/palindrome/palindrome.go /IsPalindrome/,/END1 OMIT/
+
+* Palindrome Test
 .code ../basics/palindrome/palindrome_test.go /START OMIT/,/END OMIT/
 
 * Introduction to Golang
@@ -39,13 +41,13 @@ Rob Pike @ Google 2009 (60 Min)
 
 * Exercise 1
 .link https://github.com/jweigend/concepts-of-programming-languages/blob/master/docs/exercises/Exercise1.md
-.image ./img/01-exercise.png 500 700
+.image ./img/01-exercise.png 470 658
 
 * See also
 
 .link https://github.com/jweigend/concepts-of-programming-languages
-.link https://golang.org/
-.link https://golang.org/doc/
+.link https://go.dev/
+.link https://go.dev/doc/
 
 
 

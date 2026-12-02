@@ -28,11 +28,13 @@ func TestRational(t *testing.T) {
 	if r4 != NewRational(1, 2) {
 		t.Errorf("1/4 + 1/4 should be 1/2 but is %v", r4)
 	}
+}
 
-	s := fmt.Sprintf("x%vx", r4)
+// END OMIT
+
+func TestRationalString(t *testing.T) {
+	s := fmt.Sprintf("x%vx", NewRational(2, 4))
 	if s != "x(1/2)x" {
 		t.Errorf("Expected x(1/2)x but got: %s", s)
 	}
 }
-
-// END OMIT

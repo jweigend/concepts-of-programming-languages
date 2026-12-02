@@ -1,11 +1,10 @@
-// +build linux
+//go:build linux
 
 // Simple "Docker"/Container implementation by Liz Rice.
 
 package main
 
 import (
-	"io/ioutil"
 	"log"
 	"os"
 	"os/exec"
@@ -63,14 +62,15 @@ func child() {
 	must(syscall.Unmount("proc", 0))
 }
 
+// cg limits the resources of the container with a control group.
+// It uses cgroup v2 (one unified hierarchy), the default on current Linux distributions.
 func cg() {
-	cgroups := "/sys/fs/cgroup/"
-	pids := filepath.Join(cgroups, "pids")
-	os.Mkdir(filepath.Join(pids, "container"), 0755)
-	must(ioutil.WriteFile(filepath.Join(pids, "container/pids.max"), []byte("20"), 0700))
-	// Removes the new cgroup in place after the container exits
-	must(ioutil.WriteFile(filepath.Join(pids, "container/notify_on_release"), []byte("1"), 0700))
-	must(ioutil.WriteFile(filepath.Join(pids, "container/cgroup.procs"), []byte(strconv.Itoa(os.Getpid())), 0700))
+	cgroup := "/sys/fs/cgroup/container"
+	os.Mkdir(cgroup, 0755)
+	must(os.WriteFile(filepath.Join(cgroup, "pids.max"), []byte("20"), 0644))
+	// Move this process (and all its future children) into the new cgroup.
+	// The empty cgroup can be removed with os.Remove(cgroup) after the container has exited.
+	must(os.WriteFile(filepath.Join(cgroup, "cgroup.procs"), []byte(strconv.Itoa(os.Getpid())), 0644))
 }
 
 func must(err error) {
