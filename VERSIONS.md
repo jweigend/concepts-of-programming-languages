@@ -2,7 +2,7 @@
 
 This document provides an overview of all versions and dependencies used in this project.
 
-**Last updated:** January 26, 2026
+**Last updated:** December 2, 2026
 
 ---
 
@@ -10,7 +10,7 @@ This document provides an overview of all versions and dependencies used in this
 
 | Component | Version |
 |-----------|---------|
-| Go | 1.24.0 |
+| Go | 1.25.0 |
 | Platform | linux/amd64 |
 
 ---
@@ -21,8 +21,8 @@ This document provides an overview of all versions and dependencies used in this
 |---------|---------|-------------|
 | github.com/coreos/etcd | v3.3.27+incompatible | Distributed key-value store |
 | github.com/golang/protobuf | v1.5.4 | Protocol Buffers for Go |
-| golang.org/x/sys | v0.40.0 | System-level packages for Go |
-| google.golang.org/grpc | v1.78.0 | gRPC framework for Go |
+| golang.org/x/sys | v0.45.0 | System-level packages for Go |
+| google.golang.org/grpc | v1.83.1 | gRPC framework for Go |
 
 ---
 
@@ -31,9 +31,9 @@ This document provides an overview of all versions and dependencies used in this
 | Package | Version | Description |
 |---------|---------|-------------|
 | github.com/gogo/protobuf | v1.3.2 | Extended Protocol Buffers |
-| golang.org/x/net | v0.49.0 | Network packages |
-| golang.org/x/text | v0.33.0 | Text processing (Unicode, etc.) |
-| google.golang.org/genproto/googleapis/rpc | v0.0.0-20260126211449-d11affda4bed | Google API proto definitions |
+| golang.org/x/net | v0.55.0 | Network packages |
+| golang.org/x/text | v0.37.0 | Text processing (Unicode, etc.) |
+| google.golang.org/genproto/googleapis/rpc | v0.0.0-20260526163538-3dc84a4a5aaa | Google API proto definitions |
 | google.golang.org/protobuf | v1.36.11 | Protocol Buffers (new API) |
 
 ---
@@ -79,6 +79,6 @@ make slideshow
 
 ## Notes
 
-- This project requires at least **Go 1.24.0** due to updated dependencies.
+- This project requires at least **Go 1.25.0** due to updated dependencies (security fixes in gRPC and golang.org/x/net).
 - The `sp/` (Systems Programming) examples are Linux-specific.
 - The `raft/` package is skipped during `make all` (slow tests).
